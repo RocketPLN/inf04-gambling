@@ -6,16 +6,13 @@ const ARKUSZE_PL = "https://arkusze.pl/egzamin-zawodowy-kwalifikacja-inf-04";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-linia bg-papier">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-4 py-6 text-[13px] leading-[1.6] text-grafit sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-6">
+    <footer className="border-t border-linia bg-kartka">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-4 py-7 text-sm text-grafit sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-6">
         <div className="max-w-xl">
-          <span className="font-semibold text-atrament">INF.04</span>
-          <p className="mt-1 text-xs">
-            Arkusze i zasady oceniania pochodzą z materiałów CKE (2021–2026), publikowane też przez arkusze.pl.
-            Punktacja na tej stronie jest zbiorem pomocniczym, nie decyzją komisji.
-          </p>
+          <span className="font-semibold text-atrament">INF.04 dla technika programisty</span>
+          <p className="mt-1">Źródła arkuszy i zasad oceniania to CKE i arkusze.pl.</p>
         </div>
-        <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-grafit" aria-label="Stopka">
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Stopka">
           <Link to="/" search={DEFAULT_SEARCH} className="hover:text-atrament">
             Arkusze
           </Link>

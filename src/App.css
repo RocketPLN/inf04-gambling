@@ -1,52 +1,36 @@
-/* --- Grzybnia (FungusWhisper): delikatny odcisk, jak stary stempel grzyba --- */
-.fungus-whisper {
-  font-size: 9px;
-  opacity: 0.42;
+.fungus-y2k {
+  position: absolute;
+  inset: 0.6rem 0.75rem auto auto;
+  z-index: 1;
   color: var(--grafit);
-  letter-spacing: 0.08em;
-  margin-left: 4px;
-  vertical-align: super;
-  cursor: help;
-}
-.fungus-corner {
-  position: absolute;
-  left: 8px;
-  bottom: 6px;
-  z-index: 5;
-  font-size: 11px;
-  opacity: 0.32;
-  transform: rotate(-12deg);
-  margin: 0;
-  color: var(--pieczatka);
-}
-.mycelium-trace {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 14px;
-  pointer-events: none;
-  opacity: 0.16;
-  background:
-    radial-gradient(circle at 8px 8px, var(--grait, #8a8f94) 1.2px, transparent 1.6px) 0 0/14px 14px,
-    radial-gradient(circle at 20px 4px, var(--grafit, #6b7075) 1px, transparent 1.4px) 0 0/22px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 400;
 }
 
-/* --- Podświetlenie strzałki do podglądu PDF (przyciski R1–R4) --- */
-@keyframes akt-pulse {
-  0%, 100% { outline: 3px solid transparent; outline-offset: -3px; }
-  50% { outline: 3px solid var(--urzad); outline-offset: -3px; }
-}
 .highlight-pulse {
-  outline-offset: -3px;
-  animation: ugly-shake 0.4s 6, akt-pulse 0.8s 3;
+  outline: 2px solid var(--urzad);
+  outline-offset: 3px;
+  animation: highlight-fade 1.8s ease-out both;
 }
 
-/* --- Floor jakościowy --- */
+@keyframes highlight-fade {
+  75%, 100% {
+    outline-color: transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .highlight-pulse {
+    animation: none;
   }
 }

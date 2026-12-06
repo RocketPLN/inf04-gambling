@@ -67,7 +67,7 @@ export function useMarkers(examId: string) {
 export function MarkerPalette({ activeColor, onPick }: { activeColor: string | null; onPick: (c: string | null) => void }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-linia bg-kartka p-2.5">
-      <span className="text-[12px] text-grafit">Zakreślacze:</span>
+      <span className="mr-1 text-xs font-medium text-atrament">Kolor zakreślenia</span>
       {MARKER_COLORS.map((c, i) => (
         <button
           key={c}
@@ -75,8 +75,8 @@ export function MarkerPalette({ activeColor, onPick }: { activeColor: string | n
           aria-label={`Zakreślacz ${MARKER_NAMES[i]}`}
           aria-pressed={activeColor === c}
           className={cn(
-            "size-6 cursor-pointer rounded-full border transition-shadow",
-            activeColor === c ? "border-2 border-atrament" : "border-linia"
+            "size-8 cursor-pointer rounded-full border-2 transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-urzad",
+            activeColor === c ? "border-atrament ring-2 ring-urzad/30" : "border-kartka"
           )}
           style={{ background: c }}
         />
@@ -117,7 +117,7 @@ export function ExamTimer({ minutes }: { minutes: number }) {
     <div className="bg-kartka border border-linia rounded-lg shadow-[0_1px_2px_rgba(32,36,44,0.06),0_8px_24px_rgba(32,36,44,0.06)]">
       <div className="flex items-center justify-between border-b border-linia px-4 py-2.5">
         <h3 className="m-0 text-[13.5px] font-semibold text-atrament">Timer</h3>
-        <span className="font-mono text-[11px] text-grafit">limit: {minutes} min</span>
+      <span className="font-mono text-[11px] tabular-nums text-grafit">Limit: {minutes} min</span>
       </div>
       <div className="p-4 text-center">
         <div
@@ -174,7 +174,7 @@ export function Notepad({ examId }: { examId: string }) {
     <div className="bg-kartka border border-linia rounded-lg shadow-[0_1px_2px_rgba(32,36,44,0.06),0_8px_24px_rgba(32,36,44,0.06)]">
       <div className="flex items-center justify-between border-b border-linia px-4 py-2.5">
         <h3 className="m-0 text-[13.5px] font-semibold text-atrament">Notatka</h3>
-        <span className="text-[11.5px] text-grafit">zapis automatyczny</span>
+        <span className="text-xs text-grafit">Zapis automatyczny</span>
       </div>
       <div className="p-4">
         <label className="sr-only" htmlFor={`notatka-${examId}`}>Notatka do arkusza</label>

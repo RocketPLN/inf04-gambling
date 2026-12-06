@@ -1,56 +1,38 @@
-# AKTA v2 — "normalna odsłona" INF.04 Portal
+# Wygląd portalu INF.04
 
-Redesign pomina linię "ugly casino" i powieści kancelarskie (AKTA v1). Wejście czysto
-funkcjonalne: spokojny, wiarygodny portal studyjny do arkuszy INF.04. Zabawne dodatki
-mogą zostać, ale sadece jako trzecia warstwa — ATP nic nie krzyczy.
+Portal służy do wyszukiwania arkuszy, pracy z egzaminem praktycznym i ćwiczenia teorii.
 
-> To architektura jednej ekipy: tokeny (kolory, czcionki) zostają, struktura może być
-> budowana from scratch.
+## Kolory i typografia
 
-## Zasady v2 (normalizacja)
+Paletę definiuje `src/index.css`. Motyw podąża za ustawieniem systemu do czasu wyboru użytkownika. Przełącznik w nagłówku zapisuje wybór pod kluczem `inf04.theme`.
 
-1. **Zero kasyna.** NIE MA: fake winner tickerów, popupów z terminem ("wypłata"),
-   slotów/loterii jako dekoracji, sticky urgency barów z countdownem, liczników
-   odwiedzin/odświeżeń, fałszywych opinii/"};"}. Konfekta zepsuta?
-2. **Zero mitologii urzędowskiej jako głównego języka.** Nazwy stron zaROwnują normalne:
-   / = "Arkusze INF.04", strona arkusza = "{year} – {sesja}" + "Kryteria oceniania".
-   Mono sygnatury PRIMARY? nie — sygnatura mono tylko dla kodów (R1.1, numer rolnika).
-3. Układ normalny: top bar, content column (max-w-[1240px]), sekcje w logicznej kolejności:
-   header → hero (Uwaga i miary!) → filtry → grid → modules). W@esość stron: 1–2 żarty max.
-4. Wystużite tła: bg-papier (strona), bg-kartka (karty). Karty uniform, radius 8px
-   (--radius: 0.5rem). Cienie: delikatne, jedna receptura (recipe w worek Design).
-5. Akцентy semanyczne: czerwona pieczatka = alarm/urgency/stany "poprawne/nie" (maks. 1–2 na widok) —
-   nie akcent dekoracyjny.  Niebieski urzędowy = linki/przyciski secondary/infura. Zielone = zaliczone.
-6. Kolory/czcionki zostaja jak w suelen v1 (IBM Plex Sans + IBM Plex Mono; tokens: papier, kartka,
-   atrament, grafit, linia, pieczatka(+tlo), urzad(+tlo), doba(+tlo), sygnal(+tlo)).
-7. Animacja: tylko feedback interakcji (hover lift, focus ring, toast). Landing hero bez
-   animowanego wjazdu. Reduced motion to globalnik raz i dobrze.
-8. Kopiu-dotychczas: polskie diakrytyki, sentence case; kapsy tylko w pasach/pieczątkach
-   (max 1–2 na ekran). Przyciski = czasowniki akcji. Bez "→", bez "·", bez "WORD — fragment".
+| Zastosowanie | Token | Jasny | Ciemny |
+| --- | --- | --- | --- |
+| Tło strony | `papier` | `#f6f5f0` | `#131c19` |
+| Tło karty | `kartka` | `#fdfdf9` | `#1a2722` |
+| Tekst | `atrament` | `#1d2822` | `#edf4ee` |
+| Tekst pomocniczy | `grafit` | `#526259` | `#abbbb0` |
+| Obramowanie | `linia` | `#d6ddd4` | `#364a40` |
+| Główna akcja, link i fokus | `urzad` | `#235e4f` | `#a1ddc2` |
+| Tło nagłówka | `nav` | `#19382e` | `#1d3028` |
 
-## DO USUNIĘCIA (komponenty i motywy)
+`doba` oznacza powodzenie, `pieczatka` błąd, a `sygnal` ostrzeżenie. Ich odpowiedniki z przyrostkiem `-tlo` nadają tło komunikatom. Tekst na pełnym tle głównego przycisku ma kolor `primary-foreground`.
 
-- src/components/app/casino.tsx (cała klasyka: JackpotBar, FakeWinsTicker, SlotScam,
-  BonusOfferCard, WinnerPopup, StickyBonusBar, BetWidget) — FILE mocked DELETED no longer used.
-- GuestStrip (odometr) i Testimonials — gone; footer normal.
-- Root Ticker (marquee) — gone.
-- Wszystkie importy/wywołania above z routes muszą zniknąć razę.
-- BetWidget in plan-detail — import dropped.
-## Receptury (standardowe)
+IBM Plex Sans obsługuje nagłówki, treść i elementy sterujące. IBM Plex Mono wyróżnia kody kryteriów i dane liczbowe. Teksty interfejsu używają polskich znaków i pisowni zdaniowej. Przyciski opisują wykonywaną akcję.
 
-- Karta: `bg-kartka border border-linia rounded-lg shadow-[0_1px_2px_rgba(32,36,44,0.06),0_8px_24px_rgba(32,36,44,0.06)]`
-- Nagłówek sekcji: `text-lg font-semibold tracking-tight text-atrament`
-- Sekundarny Tekst: `text-sm text-grafit leading-relaxed`
-- Band (ciemny pas): tylko dla brand-header lub PDF-viewer toolbar; `bg-atrament text-kartka rounded-md px-3 py-1.5 text-xs` — RZADKO.
-- Mono: `font-mono text-xs tabular-nums`.
-- stamps: pieczątka: `inline-flex border-2 rounded-sm px-2 py-0.5 text-[11px] uppercase tracking-[0.1em]`
-  — użycie jak badge w 3 kolory (doba/pieczatka/urzad).
+## Układ i interakcje
 
-## Kontrakty techniczne (bez zmian z v1)
+Nagłówek łączy katalog, teorię i przełącznik motywu. Katalog pokazuje arkusze w wierszach. Na szerokim ekranie filtry są po lewej stronie katalogu, a na wąskim nad katalogiem.
 
-- `.hide-in-focus` marker — zostać na elementach wchodzących w focus-mode (BetWidget już nie,
-  ale toolbar PDF i podobne? tylko elementy rzeczywiście chrome).
-- `id="grid"` na głównej siatce arkuszy (anchor dla per-node linków; per Lost).
-- Derive totals via reduce; never hardcode. search params: lib/search.ts kontrakt.
-- routeTree.gen.ts, data, lib, hooks: niezamienione. react-pdf: NIGDY.
-- Klasa `.site-logo` zwykła, `.fungus-corner/whisper` — fireEvent jeszcze.
+Widok egzaminu ma spis treści obok podglądu PDF. Na wąskim ekranie odnośniki do sekcji znajdują się pod tytułem. W teorii wybór trybu poprzedza wybór puli. Na szerokim ekranie oba są obok siebie.
+
+Fokus klawiatury jest widoczny, a ustawienie ograniczenia ruchu wyłącza efekty. Animacje i zamknięte sekcje reagują na działanie użytkownika.
+
+## Kontrakty interfejsu
+
+- Katalog zachowuje `id="grid"`. Stan filtrów jest zapisany w adresie i wraca z użytkownikiem do katalogu.
+- Logo zachowuje klasę `site-logo`. `FungusWhisper` pojawia się na co piątej karcie i w wybranych sekcjach.
+- `PdfViewer` wyświetla arkusz przez natywny `iframe`. Lokalna kopia ma pierwszeństwo, a magazyn R2 jest źródłem zapasowym.
+- Przyciski grup pozostawiają krótkie podświetlenie `.highlight-pulse` na podglądzie arkusza.
+- Wyniki arkuszy pochodzą z danych kryteriów. Notatki i oznaczenia zachowują klucze `inf04.notes.<examId>` i `inf04.mark.<examId>`.
+- Nazwy wariantów komponentów w `src/components/ui` stanowią kontrakt z ich wywołaniami.

@@ -6,6 +6,15 @@ import { SiteFooter } from "../components/app/site-footer.jsx";
 import "../index.css";
 import "../App.css";
 
+const themeScript = `
+  try {
+    const theme = localStorage.getItem("inf04.theme");
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.dataset.theme = theme;
+    }
+  } catch {}
+`;
+
 export const Route = createRootRoute({
   validateSearch,
   search: {
@@ -37,13 +46,20 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="pl">
+    <html lang="pl" suppressHydrationWarning>
       <head>
+        <script>{themeScript}</script>
         <HeadContent />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <a
+          href="#tresc"
+          className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Przejdź do treści
+        </a>
         <SiteHeader />
-        <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <main id="tresc" tabIndex={-1} className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-8 sm:px-6 sm:py-12">
           {children}
         </main>
         <SiteFooter />
