@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const TECH_TAGS = ["React", "WPF", "PHP", "C#", "Python", "Android", "MAUI"];
 
-const CARD = "bg-kartka border border-linia rounded-lg shadow-[0_1px_2px_rgba(32,36,44,0.06),0_8px_24px_rgba(32,36,44,0.06)]";
+const CARD = "border-b border-linia pb-4";
 
 export interface FiltersBarProps {
   q: string;
@@ -21,16 +21,16 @@ export interface FiltersBarProps {
 
 export function FiltersBar({ q, year, session, years, onPatch, onClear }: FiltersBarProps) {
   return (
-    <div className={cn("mt-5 p-3", CARD)}>
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative flex min-w-[240px] flex-1 items-center">
+    <div className={cn("space-y-2", CARD)}>
+      <div className="grid min-w-0 grid-cols-2 gap-2 lg:grid-cols-1">
+        <div className="relative col-span-full flex min-w-0 items-center">
           <Search className="absolute left-2.5 z-[2] size-4 text-grafit" strokeWidth={2} />
           <Input
             aria-label="Szukaj"
-            placeholder="Szukaj: hasło, WPF, 2024"
+            placeholder="Szukaj arkusza"
             value={q}
             onChange={(e) => onPatch({ q: e.target.value })}
-            className="pl-9 pr-9 font-mono text-[13px]"
+            className="w-full min-w-0 pl-9 pr-9"
           />
           {q && (
             <button
@@ -43,8 +43,8 @@ export function FiltersBar({ q, year, session, years, onPatch, onClear }: Filter
           )}
         </div>
         <Select value={String(year)} onValueChange={(v) => onPatch({ year: v })}>
-          <SelectTrigger className="w-[150px]" aria-label="Rok">
-            <SelectValue placeholder="Rok" />
+          <SelectTrigger className="w-full min-w-0" aria-label="Rok">
+            <SelectValue>{year === "all" ? "Wszystkie lata" : year}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Rok: wszystkie</SelectItem>
@@ -53,9 +53,11 @@ export function FiltersBar({ q, year, session, years, onPatch, onClear }: Filter
             ))}
           </SelectContent>
         </Select>
-        <Select value={session} onValueChange={(v) => onPatch({ session: v as SessionFilter })}>
-          <SelectTrigger className="w-[150px]" aria-label="Sesja">
-            <SelectValue placeholder="Sesja" />
+        <Select value={session} onValueChange={(v) => {
+          if (v === "all" || v === "styczeń" || v === "czerwiec") onPatch({ session: v });
+        }}>
+          <SelectTrigger className="w-full min-w-0" aria-label="Sesja">
+            <SelectValue>{session === "all" ? "Obie sesje" : session === "styczeń" ? "Styczeń" : "Czerwiec"}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Sesja: obie</SelectItem>
@@ -63,7 +65,9 @@ export function FiltersBar({ q, year, session, years, onPatch, onClear }: Filter
             <SelectItem value="czerwiec">Czerwiec</SelectItem>
           </SelectContent>
         </Select>
-        <Button variant="ghost" size="sm" onClick={onClear}>Wyczyść</Button>
+        {(q || year !== "all" || session !== "all") && (
+          <Button variant="ghost" size="sm" onClick={onClear} className="col-span-full justify-self-start">Wyczyść filtry</Button>
+        )}
       </div>
     </div>
   );
@@ -71,15 +75,15 @@ export function FiltersBar({ q, year, session, years, onPatch, onClear }: Filter
 
 export function TechTags({ active, onToggle }: { active: string; onToggle: (tag: string) => void }) {
   return (
-    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-      <span className="mr-0.5 text-[12px] text-grafit">Technologie:</span>
+    <div className="mt-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtruj według technologii">
+      <span className="mr-1 w-full text-xs font-medium text-grafit">Technologia</span>
       {TECH_TAGS.map((t) => (
         <button
           key={t}
           onClick={() => onToggle(t)}
           aria-pressed={active === t}
           className={cn(
-            "cursor-pointer rounded-full border px-2.5 py-1 text-[12px] transition-colors",
+            "cursor-pointer rounded-sm border px-2 py-1 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-urzad",
             active === t
               ? "border-atrament bg-atrament text-kartka"
               : "border-linia bg-kartka text-grafit hover:border-grafit hover:text-atrament"
@@ -97,8 +101,8 @@ export function ZipBlock({ exams }: { exams: Exam[] }) {
   return (
     <div className={cn("mt-5", CARD)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-linia px-4 py-2.5">
-        <h2 className="m-0 text-base font-semibold tracking-tight text-atrament">Załączniki</h2>
-        <span className="font-mono text-[11px] text-grafit">plików ZIP: {withZip.length}</span>
+        <h2 className="m-0 text-sm font-semibold tracking-tight text-atrament">Załączniki do arkuszy</h2>
+        <span className="font-mono text-[11px] text-grafit">{withZip.length} plików</span>
       </div>
       <div className="px-4 py-3.5">
         <p className="m-0 text-sm text-grafit">

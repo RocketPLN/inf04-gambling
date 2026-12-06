@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { createFileRoute, Link, stripSearchParams, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { exams } from "../data/exams.js";
 import { DEFAULT_SEARCH, cleanSearch, validateSearch, type ExamSearch } from "../lib/search.js";
 import { Hero } from "../components/app/hero.jsx";
@@ -37,75 +37,57 @@ function HomePage() {
     });
   }, [q, year, session]);
 
-  const totalPkt = exams.reduce((s, e) => s + e.scoring.reduce((a, g) => a + g.max, 0), 0);
   const yearFrom = years.length > 0 ? years[years.length - 1] : 0;
   const yearTo = years.length > 0 ? years[0] : 0;
 
-  const filtersNote: string[] = [];
-  if (year !== "all") filtersNote.push(`rok: ${year}`);
-  if (session !== "all") filtersNote.push(`sesja: ${session}`);
-  if (q) filtersNote.push(`szukane: „${q}”`);
-
   return (
     <>
-      <Hero
-        count={exams.length}
-        totalPkt={totalPkt}
-        yearFrom={yearFrom}
-        yearTo={yearTo}
-      />
+      <Hero yearFrom={yearFrom} yearTo={yearTo} />
 
-      <FiltersBar
-        q={q}
-        year={year}
-        session={session}
-        years={years}
-        onPatch={setSearch}
-        onClear={() => navigate({ search: DEFAULT_SEARCH })}
-      />
-      <TechTags active={q} onToggle={(t) => setSearch({ q: q === t ? "" : t })} />
-
-      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p className="m-0 text-sm text-grafit">
-          Znaleziono: <span className="font-semibold text-atrament">{filtered.length}</span>{" "}
-          {pluralArkusze(filtered.length)}
-          {filtersNote.length > 0 && <> (filtry: {filtersNote.map((n) => n.replace(": ", " ")).join(", ")})</>}
-        </p>
-        {filtersNote.length > 0 && (
-          <button
-            onClick={() => navigate({ search: DEFAULT_SEARCH })}
-            className="cursor-pointer border-0 bg-transparent p-0 text-sm text-urzad underline underline-offset-2"
-          >
-            Wyczyść filtry
-          </button>
-        )}
-      </div>
-
-      <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" id="grid">
-        {filtered.map((e, idx) => (
-          <ExamCard
-            key={e.id}
-            exam={e}
-            index={idx}
-            search={cleanSearch({ q, year, session })}
+      <div className="mt-7 grid min-w-0 gap-8 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10">
+        <aside className="min-w-0 lg:sticky lg:top-5 lg:self-start">
+          <h2 className="mb-3 text-sm font-semibold">Filtruj arkusze</h2>
+          <FiltersBar
+            q={q}
+            year={year}
+            session={session}
+            years={years}
+            onPatch={setSearch}
+            onClear={() => navigate({ search: DEFAULT_SEARCH })}
           />
-        ))}
-      </div>
+          <TechTags active={q} onToggle={(t) => setSearch({ q: q === t ? "" : t })} />
+          <ExamRandomizer search={cleanSearch({ q, year, session })} />
+        </aside>
 
-      {filtered.length === 0 && (
-        <div className="mt-3 bg-kartka border border-linia rounded-lg shadow-[0_1px_2px_rgba(32,36,44,0.06),0_8px_24px_rgba(32,36,44,0.06)] px-4 py-8 text-center">
-          <p className="m-0 text-sm text-grafit">
-            Nic nie znaleziono dla wybranych filtrów. Sprawdź wpisane hasło albo wyczyść filtry.
-          </p>
-          <div className="mt-3">
-            <Link to="/" search={DEFAULT_SEARCH} className="text-sm text-urzad underline underline-offset-2">
-              Wyczyść filtry
-            </Link>
+        <section className="min-w-0" aria-label="Katalog arkuszy">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-linia pb-3">
+            <h2 className="m-0 text-lg font-semibold tracking-tight text-atrament">Katalog</h2>
+            <p className="m-0 text-sm text-grafit" role="status">
+              <span className="font-semibold text-atrament">{filtered.length}</span>{" "}
+              {pluralArkusze(filtered.length)}
+            </p>
           </div>
-        </div>
-      )}
 
-      <ExamRandomizer search={cleanSearch({ q, year, session })} />
+          <div className="mt-1 divide-y divide-linia border-b border-linia" id="grid">
+            {filtered.map((e, idx) => (
+              <ExamCard
+                key={e.id}
+                exam={e}
+                index={idx}
+                search={cleanSearch({ q, year, session })}
+              />
+            ))}
+          </div>
+
+          {filtered.length === 0 && (
+            <div className="mt-3 rounded-lg border border-linia bg-kartka px-4 py-8 text-center">
+              <p className="m-0 text-sm text-grafit">
+                Nic nie znaleziono dla wybranych filtrów. Sprawdź wpisane hasło albo wyczyść filtry.
+              </p>
+            </div>
+          )}
+        </section>
+      </div>
 
       <ZipBlock exams={exams} />
       <SetupBlock />

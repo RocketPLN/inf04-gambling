@@ -43,18 +43,17 @@ type Session =
   | { kind: "result"; answered: AnsweredQuestion[] };
 
 function AnswerSheet({ session }: { session: Session }) {
-  const answered = session.kind === "setup" ? [] : session.answered;
-  const total = session.kind === "setup"
-    ? TEST_SIZE
-    : answered.length + (session.kind === "question" ? session.remaining.length + 1 : 0);
+  if (session.kind === "setup") return null;
 
+  const { answered } = session;
+  const total = answered.length + (session.kind === "question" ? session.remaining.length + 1 : 0);
   if (total === 1) return null;
 
   return (
     <aside className="theory-sheet" aria-labelledby="theory-sheet-title">
       <h2 id="theory-sheet-title">Karta odpowiedzi</h2>
       <p className="theory-sheet-caption">
-        {session.kind === "setup" ? "40 miejsc w teście" : `Zapisane odpowiedzi: ${answered.length} / ${total}`}
+        Zapisane odpowiedzi {answered.length} z {total}
       </p>
       <div className="theory-sheet-grid" aria-hidden="true">
         {Array.from({ length: total }, (_, index) => {
@@ -143,11 +142,30 @@ function TheoryPage() {
         {session.kind === "setup" && <p>Wylosuj jedno pytanie lub rozwiąż test z wybranej puli.</p>}
       </header>
 
-      <div className="theory-layout">
+      <div className={`theory-layout${session.kind === "setup" ? " theory-layout-setup" : ""}`}>
         {session.kind === "setup" && (
           <section className="theory-main">
+            <div className="theory-modes-pane">
+              <p className="theory-kicker">Wybierz sposób nauki</p>
+              <div className="theory-modes">
+                <div className="theory-mode">
+                  <div>
+                    <h2>Test</h2>
+                    <p aria-live="polite">
+                      {canStartTest ? "40 pytań bez powtórek. Wynik na końcu." : "Aby rozpocząć test, wybierz pulę z co najmniej 40 pytaniami."}
+                    </p>
+                  </div>
+                  <Button className="theory-primary" onClick={() => start(TEST_SIZE)} disabled={!canStartTest}>Rozpocznij test</Button>
+                </div>
+                <div className="theory-mode">
+                  <div><h2>Jedno pytanie</h2><p>Sprawdź odpowiedź od razu.</p></div>
+                  <Button variant="outline" onClick={() => start(1)} disabled={pool.questions.length === 0}>Wylosuj pytanie</Button>
+                </div>
+              </div>
+            </div>
             <fieldset className="theory-pools">
               <legend>Wybierz pulę pytań</legend>
+              <p className="theory-pool-current" aria-live="polite">Wybrana pula: <strong>{pool.name}</strong></p>
               <div className="theory-pool-list">
                 {QUESTION_POOLS.map((option) => (
                   <label key={option.id} className={option.id === "" ? "theory-pool theory-pool-all" : "theory-pool"}>
@@ -163,21 +181,6 @@ function TheoryPage() {
                 ))}
               </div>
             </fieldset>
-            <div className="theory-modes">
-              <div className="theory-mode">
-                <div>
-                  <h2>Test</h2>
-                  <p aria-live="polite">
-                    {canStartTest ? "40 pytań bez powtórek. Wynik na końcu." : "Aby rozpocząć test, wybierz pulę z co najmniej 40 pytaniami."}
-                  </p>
-                </div>
-                <Button className="theory-primary" onClick={() => start(TEST_SIZE)} disabled={!canStartTest}>Rozpocznij test</Button>
-              </div>
-              <div className="theory-mode">
-                <div><h2>Jedno pytanie</h2><p>Sprawdź odpowiedź od razu.</p></div>
-                <Button variant="outline" onClick={() => start(1)} disabled={pool.questions.length === 0}>Wylosuj pytanie</Button>
-              </div>
-            </div>
           </section>
         )}
 
