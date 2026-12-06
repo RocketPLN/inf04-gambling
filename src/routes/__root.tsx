@@ -3,8 +3,6 @@ import { createRootRoute, HeadContent, Scripts, stripSearchParams } from "@tanst
 import { DEFAULT_SEARCH, validateSearch } from "../lib/search.js";
 import { SiteHeader } from "../components/app/site-header.jsx";
 import { SiteFooter } from "../components/app/site-footer.jsx";
-import { useWallet } from "../hooks/use-wallet.js";
-import { useBodyClass } from "../hooks/use-body-class.js";
 import "../index.css";
 import "../App.css";
 
@@ -38,11 +36,6 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
-  // Flagi ze sklepu: stop-klatka = body.no-anim, motyw-crt = body.fx-crt.
-  const { flagActive } = useWallet();
-  useBodyClass("no-anim", flagActive("stop-klatka"));
-  useBodyClass("fx-crt", flagActive("motyw-crt"));
-
   return (
     <html lang="pl">
       <head>

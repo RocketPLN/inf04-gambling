@@ -22,12 +22,6 @@ export function SiteFooter() {
           <Link to="/teoria" search={DEFAULT_SEARCH} className="hover:text-atrament">
             Teoria
           </Link>
-          <Link to="/sklep" search={DEFAULT_SEARCH} className="hover:text-atrament">
-            Sklep
-          </Link>
-          <Link to="/rogue" search={DEFAULT_SEARCH} className="hover:text-atrament">
-            Loch
-          </Link>
           <a
             href={ARKUSZE_PL}
             target="_blank"

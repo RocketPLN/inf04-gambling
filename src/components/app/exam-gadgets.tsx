@@ -3,8 +3,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /*
- * Gadżety strony arkusza, odblokowywane flagami ze sklepu
- * (timer-egzamin, notatnik, zaznaczacz, ekspert-cke).
+ * Narzędzia strony arkusza.
  * Stan gracza (zakreślenia, notatki) leży w zwykłym localStorage per egzamin.
  */
 

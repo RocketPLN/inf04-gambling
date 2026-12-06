@@ -24,13 +24,9 @@ mogą zostać, ale sadece jako trzecia warstwa — ATP nic nie krzyczy.
 6. Kolory/czcionki zostaja jak w suelen v1 (IBM Plex Sans + IBM Plex Mono; tokens: papier, kartka,
    atrament, grafit, linia, pieczatka(+tlo), urzad(+tlo), doba(+tlo), sygnal(+tlo)).
 7. Animacja: tylko feedback interakcji (hover lift, focus ring, toast). Landing hero bez
-   animowanego wjazdu. Reduced motion + body.no-anim to globalnik raz i dobrze.
+   animowanego wjazdu. Reduced motion to globalnik raz i dobrze.
 8. Kopiu-dotychczas: polskie diakrytyki, sentence case; kapsy tylko w pasach/pieczątkach
    (max 1–2 na ekran). Przyciski = czasowniki akcji. Bez "→", bez "·", bez "WORD — fragment".
-9. Kasyno "flu" ze sklepu, która nie ma już wyświetlacza (adblock-*, cisza-kasyno, jackpot-off,
-   high-roller, okrzyk-tickera, win-free? cash?) = no-op items w sklepie — DATA NIE EDYTOWANE.
-   Focus/skille flags (timer/notepad/marker/expert/skupienie) + zloty-deszcz + odgrzybiacz +
-   stop-klatka + motyw-crt + ramka-neon = KEEP, wysigte działają.
 
 ## DO USUNIĘCIA (komponenty i motywy)
 
@@ -40,8 +36,6 @@ mogą zostać, ale sadece jako trzecia warstwa — ATP nic nie krzyczy.
 - Root Ticker (marquee) — gone.
 - Wszystkie importy/wywołania above z routes muszą zniknąć razę.
 - BetWidget in plan-detail — import dropped.
-- Część kasyno flags/destribute — no-op (jak wyzej).
-
 ## Receptury (standardowe)
 
 - Karta: `bg-kartka border border-linia rounded-lg shadow-[0_1px_2px_rgba(32,36,44,0.06),0_8px_24px_rgba(32,36,44,0.06)]`
@@ -56,9 +50,7 @@ mogą zostać, ale sadece jako trzecia warstwa — ATP nic nie krzyczy.
 
 - `.hide-in-focus` marker — zostać na elementach wchodzących w focus-mode (BetWidget już nie,
   ale toolbar PDF i podobne? tylko elementy rzeczywiście chrome).
-- Flagi: `tryb-skupienia`, `timer-egzamin`, `notatnik`, `zaznaczacz`, `ekspert-cke`,
-  `statystyki`, `tryb-egzamin` — ekonomicznie działają jak w v1.
 - `id="grid"` na głównej siatce arkuszy (anchor dla per-node linków; per Lost).
 - Derive totals via reduce; never hardcode. search params: lib/search.ts kontrakt.
 - routeTree.gen.ts, data, lib, hooks: niezamienione. react-pdf: NIGDY.
-- Klasa `.site-logo` zwykła (fx-neon CSS), `.arcade-confetti`, `.fungus-corner/whisper` — fireEvent jeszcze.
+- Klasa `.site-logo` zwykła, `.fungus-corner/whisper` — fireEvent jeszcze.

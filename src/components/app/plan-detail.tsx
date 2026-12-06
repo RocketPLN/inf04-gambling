@@ -4,7 +4,6 @@ import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip
 import { ExamTimer, ExpertVerdict, MarkerPalette, Notepad, useMarkers } from "@/components/app/exam-gadgets.jsx";
 import { FungusWhisper } from "@/components/app/fungus.jsx";
 import { PdfViewer } from "@/components/app/pdf-viewer.jsx";
-import { useWallet } from "@/hooks/use-wallet.js";
 import type { Exam } from "@/data/exams.js";
 import { cn } from "@/lib/utils";
 
@@ -21,12 +20,6 @@ function examHeading(exam: Exam): string {
 
 export function PlanDetail({ exam, onBack }: { exam: Exam; onBack: () => void }) {
   const viewerRef = useRef<HTMLDivElement>(null);
-  // Gadżety ze sklepu: flagi timer-egzamin / notatnik / zaznaczacz / ekspert-cke.
-  const { flagActive } = useWallet();
-  const showTimer = flagActive("timer-egzamin");
-  const showMarker = flagActive("zaznaczacz");
-  const showNotes = flagActive("notatnik");
-  const showExpert = flagActive("ekspert-cke");
   const { activeColor, setActiveColor, marks, toggleMark, markedCount } = useMarkers(exam.id);
 
   const handleHighlight = () => {
@@ -38,7 +31,6 @@ export function PlanDetail({ exam, onBack }: { exam: Exam; onBack: () => void })
   };
 
   const total = exam.scoring.reduce((s, g) => s + g.max, 0);
-  const showGadgets = showTimer || showNotes || showMarker;
 
   return (
     <div className="pt-3">
@@ -100,22 +92,16 @@ export function PlanDetail({ exam, onBack }: { exam: Exam; onBack: () => void })
         <PdfViewer exam={exam} />
       </div>
 
-      {/* gadżety za flagami sklepu */}
-      {showGadgets && (
-        <div className="mt-4">
-          {(showTimer || showNotes) && (
-            <div className="grid gap-4 lg:grid-cols-2">
-              {showTimer && <ExamTimer minutes={exam.czas} />}
-              {showNotes && <Notepad examId={exam.id} />}
-            </div>
-          )}
-          {showMarker && (
-            <div className={cn(showTimer || showNotes ? "mt-3.5" : "")}>
-              <MarkerPalette activeColor={activeColor} onPick={setActiveColor} />
-            </div>
-          )}
+      <details className={cn("mt-4", CARD)}>
+        <summary className="cursor-pointer px-4 py-2.5 text-sm font-semibold">Narzędzia do arkusza</summary>
+        <div className="space-y-3 border-t border-linia p-4">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <ExamTimer minutes={exam.czas} />
+            <Notepad key={exam.id} examId={exam.id} />
+          </div>
+          <MarkerPalette activeColor={activeColor} onPick={setActiveColor} />
         </div>
-      )}
+      </details>
 
       {/* załączniki + wymagania */}
       <section className={cn("mt-4", CARD)}>
@@ -134,7 +120,7 @@ export function PlanDetail({ exam, onBack }: { exam: Exam; onBack: () => void })
                 PILL,
                 marked ? "border-transparent text-kartka" : "border-linia bg-kartka text-grafit"
               );
-              return showMarker && activeColor ? (
+              return activeColor ? (
                 <button key={f} onClick={() => toggleMark(key)} className={pillClass} style={marked ? { background: marked } : undefined}>
                   {f}
                 </button>
@@ -188,7 +174,7 @@ export function PlanDetail({ exam, onBack }: { exam: Exam; onBack: () => void })
                   PILL,
                   marked ? "border-transparent text-kartka" : "border-linia bg-kartka text-grafit"
                 );
-                return showMarker && activeColor ? (
+                return activeColor ? (
                   <button key={key} onClick={() => toggleMark(key)} className={pillClass} style={marked ? { background: marked } : undefined}>
                     {w}
                   </button>
@@ -201,11 +187,9 @@ export function PlanDetail({ exam, onBack }: { exam: Exam; onBack: () => void })
             </div>
           </div>
 
-          {showExpert && (
-            <div className="mt-3.5">
-              <ExpertVerdict markedCount={markedCount} />
-            </div>
-          )}
+          <div className="mt-3.5">
+            <ExpertVerdict markedCount={markedCount} />
+          </div>
         </div>
       </section>
 

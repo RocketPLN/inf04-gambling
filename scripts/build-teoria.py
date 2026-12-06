@@ -11,20 +11,20 @@ import json
 import os
 import re
 from collections import Counter
+from pathlib import Path
 
 SRC = "/tmp/opencode/teoria-baza.json"
 DST = "src/data/theory.ts"
 
-# Grafiki mirrorujemy 1:1 na naszym R2 (klon question<N>.jpg z repo
-# Marmo77/egzamin-programista, MIT) — UI nie zależy od hotlinku ee-informatyk.
-R2_BASE = "https://pub-bf64d570b3ab4d7b8df0c4ffe64d014e.r2.dev"
-EE_IMG = "https://ee-informatyk.pl/src/img/quizy/inf04/"
+IMAGE_DIR = Path("public/theory-images")
 
 
-def mirror_img(url):
-    if url.startswith(EE_IMG):
-        return R2_BASE + "/" + url[len(EE_IMG):]
-    return url
+def question_image(question):
+    for extension in (".jpg", ".png"):
+        filename = f"question{question['id']}{extension}"
+        if (IMAGE_DIR / filename).is_file():
+            return f"/theory-images/{filename}"
+    return question.get("img")
 
 # Kolejność = priorytet (pierwsze trafienie wygrywa).
 RULES = [
@@ -131,13 +131,14 @@ def main():
     baza = load_baza()
     out = []
     for q in baza:
+        image = question_image(q)
         out.append({
             "id": f"ee-{q['id']}",
             "kat": kat(q),
             "tresc": q["tresc"],
             "odpowiedzi": q["odpowiedzi"],
             "poprawna": q["poprawna"],
-            **({"img": mirror_img(q["img"])} if q.get("img") else {}),
+            **({"img": image} if image else {}),
             **({"wyjasnienie": q["wyjasnienie"]} if q.get("wyjasnienie") else {}),
         })
     print("ROZKŁAD:", dict(Counter(o["kat"] for o in out)))

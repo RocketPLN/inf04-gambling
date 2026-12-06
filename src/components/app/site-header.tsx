@@ -1,18 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { DEFAULT_SEARCH } from "@/lib/search.js";
-import { SHOP_ITEMS } from "@/data/shop.js";
-import { useWallet } from "@/hooks/use-wallet.js";
-import { useBodyClass } from "@/hooks/use-body-class.js";
 
 const ARKUSZE_PL = "https://arkusze.pl/egzamin-zawodowy-kwalifikacja-inf-04";
 
 export function SiteHeader() {
-  const { balance, wallet, flagActive } = useWallet();
-  const title = SHOP_ITEMS.find((i) => i.id === wallet.title)?.titleLabel;
-  // Ramka neonowa ze sklepu: podświetlenie logo (kontrakt: element .site-logo).
-  useBodyClass("fx-neon", flagActive("ramka-neon"));
-
   return (
     <header className="sticky top-0 z-30 border-b border-linia bg-kartka/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6">
@@ -46,23 +38,6 @@ export function SiteHeader() {
           >
             Teoria
           </Link>
-          <Link
-            to="/rogue"
-            search={DEFAULT_SEARCH}
-            className="inline-flex items-center gap-1.5 hover:text-atrament data-[status=active]:font-medium data-[status=active]:text-atrament"
-          >
-            Loch
-            <span className="rounded border border-linia bg-muted px-1 font-mono text-[10px] leading-4 text-grafit">
-              gra
-            </span>
-          </Link>
-          <Link
-            to="/sklep"
-            search={DEFAULT_SEARCH}
-            className="hover:text-atrament data-[status=active]:font-medium data-[status=active]:text-atrament"
-          >
-            Sklep
-          </Link>
           <a
             href={ARKUSZE_PL}
             target="_blank"
@@ -73,13 +48,6 @@ export function SiteHeader() {
             <ExternalLink className="size-3.5" aria-hidden="true" />
           </a>
 
-          <span
-            className="ml-1 inline-flex items-center gap-1.5 rounded-lg border border-linia bg-kartka px-2.5 py-1 font-mono text-xs tabular-nums text-atrament"
-            title="Punkty w portfelu"
-          >
-            {title && <span className="max-w-[16em] truncate text-grafit">{title}</span>}
-            <span>{balance} pkt</span>
-          </span>
         </nav>
       </div>
     </header>

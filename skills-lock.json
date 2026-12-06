@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "search-registry-items": {
+      "commit": "5594bb8dc9f3238857756d23f0ca4eb4c712d238",
+      "computedHash": "c3a3a012b867c47b6a75b3c3f9fdd58ae35e483bcf6abd87389eda1478266129",
+      "skillPath": "skills/search-registry-items/SKILL.md",
+      "source": "alibey-10/shoogle",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
