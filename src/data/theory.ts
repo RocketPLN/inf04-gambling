@@ -77,7 +77,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "kolejka FIFO",
       "drzewo binarne"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question3.jpg"
   },
   {
     "id": "ee-4",
@@ -113,7 +114,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "sprawdzającego czy napis jest palindromem",
       "sortującego napis od znaku o najniższym kodzie ASCII do znaku o najwyższym kodzie"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question6.jpg"
   },
   {
     "id": "ee-7",
@@ -125,7 +127,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "podzielne przez wartość zmiennej test",
       "podzielne przez wartość zmiennej check"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question7.jpg"
   },
   {
     "id": "ee-8",
@@ -149,7 +152,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "GoldPoints, Name, Id",
       "GoldPoints, Name, Id, Age"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question9.jpg"
   },
   {
     "id": "ee-10",
@@ -161,7 +165,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Zawierają błąd, gdyż nazwy metod muszą się różnić",
       "Pełnią funkcję konstruktorów w zależności od liczby parametrów"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question10.jpg"
   },
   {
     "id": "ee-11",
@@ -173,7 +178,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "(Name), Cursor, BackgroundImage",
       "(Name), UseWaitCursor, BackgroundImage"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question11.jpg"
   },
   {
     "id": "ee-12",
@@ -209,7 +215,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "&lt;Switch IsToggled= &quot;true&quot; /&gt;",
       "&lt;Entry IsPassword= &quot;true&quot; /&gt;"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question14.jpg"
   },
   {
     "id": "ee-15",
@@ -233,7 +240,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "wiązanie właściwości (property) elementu interfejsu użytkownika z danymi bądź właściwością innego obiektu",
       "obsługiwanie mechanizmu obietnic (promises) lub obserwatora (observable) w programowaniu asynchronicznym"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question16.jpg"
   },
   {
     "id": "ee-17",
@@ -245,7 +253,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "x:TypeArguments=&quot;Thickness&quot;\r\niOS= &quot;0, 0, 0, 0&quot;\r\nAndroid= &quot;0, 20, 0, 0&quot;\r\nWinPhone= &quot;0, 0, 0, 0&quot;",
       "x:TypeArguments=&quot;Thickness&quot;\r\niOS= &quot;0, 20, 0, 0&quot;\r\nAndroid= &quot;0, 0, 0, 0&quot;\r\nWinPhone= &quot;0, 0, 0, 0&quot;"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question17.jpg"
   },
   {
     "id": "ee-18",
@@ -281,7 +290,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "liczbę 0 po przyciśnięciu przycisku",
       "jedynie przycisk i obsłużyć generowane nim zdarzenie click"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question20.jpg"
   },
   {
     "id": "ee-21",
@@ -305,7 +315,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "C",
       "D"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question22.jpg"
   },
   {
     "id": "ee-23",
@@ -317,7 +328,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Przyciski radio-button są grupowane w elemencie o nazwie radio-group",
       "Właściwość value radio grupy przechowuje tekst podpisu dla każdego radio-button"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question23.jpg"
   },
   {
     "id": "ee-24",
@@ -353,7 +365,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kod 3",
       "Kod 4"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question26.jpg"
   },
   {
     "id": "ee-27",
@@ -365,7 +378,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Rysunek 3",
       "Rysunek 4"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question27.jpg"
   },
   {
     "id": "ee-28",
@@ -413,7 +427,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "1 osobę",
       "2 osoby"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question31.png"
   },
   {
     "id": "ee-32",
@@ -437,7 +452,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "zm4",
       "zm3"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question33.jpg"
   },
   {
     "id": "ee-34",
@@ -485,7 +501,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "prawa autorskie",
       "prawo cytatu"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question37.jpg"
   },
   {
     "id": "ee-38",
@@ -545,7 +562,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "jedną zmienną typu napisowego, dwie typu całkowitego, jedną znakowego i jedną logiczną",
       "jedną zmienną typu napisowego, jedną typu rzeczywistego, jedną całkowitego, jedną znakowego i jedną logiczną"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question42.jpg"
   },
   {
     "id": "ee-43",
@@ -557,7 +575,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "pole jest powiązane z daną instancją klasy i jego wartość jest charakterystyczna tylko dla tej instancji",
       "pole nie może być modyfikowane w kodzie klasy"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question43.jpg"
   },
   {
     "id": "ee-44",
@@ -581,7 +600,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "czworokąt",
       "trójkąt"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question45.jpg"
   },
   {
     "id": "ee-46",
@@ -593,7 +613,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "metodą klasy",
       "obiektem"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question46.jpg"
   },
   {
     "id": "ee-47",
@@ -605,7 +626,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Zdarzenie 1",
       "Zdarzenie 2"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question47.jpg"
   },
   {
     "id": "ee-48",
@@ -617,7 +639,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "4",
       "1 lub 5"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question48.jpg"
   },
   {
     "id": "ee-49",
@@ -641,7 +664,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "stos",
       "listę"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question50.jpg"
   },
   {
     "id": "ee-51",
@@ -653,7 +677,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "tylko p3",
       "tylko p3, p4, p5"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question51.jpg"
   },
   {
     "id": "ee-52",
@@ -677,7 +702,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "tylko jeden element o treści Harry Potter, Hobbit, Władca pierścieni",
       "tylko jeden element o treści Harry Potter"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question53.jpg"
   },
   {
     "id": "ee-54",
@@ -689,7 +715,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Build Solution",
       "Clean Solution"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question54.jpg"
   },
   {
     "id": "ee-55",
@@ -713,7 +740,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "&lt; ol class=&quot;a, .nav-item&quot; &gt; ... &lt; /ol&gt;",
       "&lt; ul class=&quot;navbar-nav&quot; &gt; ... &lt; /ul&gt;"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question56.jpg"
   },
   {
     "id": "ee-57",
@@ -725,7 +753,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "przełączenia kontrolki Switch",
       "zmiany pola edycyjnego"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question57.png"
   },
   {
     "id": "ee-58",
@@ -761,7 +790,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "prototypem interfejsu",
       "definicją funkcji strzałkowej"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question60.jpg"
   },
   {
     "id": "ee-61",
@@ -785,7 +815,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "największy wspólny dzielnik wczytanej liczby",
       "sumę wczytanych liczb"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question62.jpg"
   },
   {
     "id": "ee-63",
@@ -797,7 +828,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kodu 3",
       "Kodu 1"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question63.jpg"
   },
   {
     "id": "ee-64",
@@ -821,7 +853,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Dokumentacja 4",
       "Dokumentacja 2"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question65.jpg"
   },
   {
     "id": "ee-66",
@@ -833,7 +866,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "logicznych",
       "porównania"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question66.jpg"
   },
   {
     "id": "ee-67",
@@ -845,7 +879,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "testy kompatybilności",
       "testy funkcjonalne"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question67.jpg"
   },
   {
     "id": "ee-68",
@@ -857,7 +892,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "23",
       "20"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question68.jpg"
   },
   {
     "id": "ee-69",
@@ -893,7 +929,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kod 2",
       "Kod 4"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question71.jpg"
   },
   {
     "id": "ee-72",
@@ -905,7 +942,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "suwak",
       "przełącznik"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question72.jpg"
   },
   {
     "id": "ee-73",
@@ -917,7 +955,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Freeware",
       "Shareware"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question73.jpg"
   },
   {
     "id": "ee-74",
@@ -929,7 +968,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "73",
       "0"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question74.jpg"
   },
   {
     "id": "ee-75",
@@ -953,7 +993,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "w tablicy liczb całkowitych znajdują się tylko wartości 4, 15, -2, 9, 202",
       "określony element (argument) jest wartością z zakresu od 0 do 4"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question76.jpg"
   },
   {
     "id": "ee-77",
@@ -965,7 +1006,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Deklaracji 3",
       "Deklaracji 4"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question77.jpg"
   },
   {
     "id": "ee-78",
@@ -977,7 +1019,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "zamien(&a, &b); //x,y - zmienne typu całkowitego",
       "zamien(m,n); //m,n - zmienne typu całkowitego"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question78.jpg"
   },
   {
     "id": "ee-79",
@@ -1001,7 +1044,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "n jest większa niż bieżąca długość łańcucha",
       "c jest większa niż bieżąca długość łańcucha"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question80.jpg"
   },
   {
     "id": "ee-81",
@@ -1013,7 +1057,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "z tablicy liczby usuwane są elementy, za każdym obiegiem pętli usuwany jest element z jej początku",
       "do tablicy liczby, na jej końcu, dodawane są kolejne wartości"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question81.jpg"
   },
   {
     "id": "ee-82",
@@ -1025,7 +1070,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "7",
       "6"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question82.jpg"
   },
   {
     "id": "ee-83",
@@ -1049,7 +1095,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "przez wstawianie",
       "bąbelkowe"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question84.jpg"
   },
   {
     "id": "ee-85",
@@ -1073,7 +1120,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Blok 4",
       "Blok 2"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question86.jpg"
   },
   {
     "id": "ee-87",
@@ -1097,7 +1145,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "1 2 3 4 5",
       "2 3 4 5 6"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question88.jpg"
   },
   {
     "id": "ee-89",
@@ -1121,7 +1170,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Box - dla biblioteki WPF; JField - dla biblioteki Swing",
       "TextBox - dla biblioteki WPF; JTextField - dla biblioteki Swing"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question90.jpg"
   },
   {
     "id": "ee-91",
@@ -1133,7 +1183,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Pochodna. Bazowa.",
       "Bazowa. Bazowa."
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question91.jpg"
   },
   {
     "id": "ee-92",
@@ -1145,7 +1196,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "dziedziczenie",
       "hermetyzacja"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question92.jpg"
   },
   {
     "id": "ee-93",
@@ -1181,7 +1233,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "ustawienie tytułu okna na &quot;Tekst&quot;",
       "zapisanie tytułu okna do obiektu Tekst"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question95.jpg"
   },
   {
     "id": "ee-96",
@@ -1193,7 +1246,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "nadany tytuł każdego elementu HTML: &quot;Egzamin zawodowy&quot;",
       "nadany tytuł strony: &quot;Egzamin zawodowy&quot;"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question96.jpg"
   },
   {
     "id": "ee-97",
@@ -1217,7 +1271,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "suma liczb z przedziału od 0 do 100",
       "liczby z przedziału od 0 do 100"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question98.jpg"
   },
   {
     "id": "ee-99",
@@ -1241,7 +1296,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Wynik dodawania: 5+5.12=10.123450",
       "&quot;%s dodawania: %d + %.2f = %f&quot;, &quot;Wynik&quot;, 5, 5.12345, 10.123450"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question100.jpg"
   },
   {
     "id": "ee-101",
@@ -1253,7 +1309,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "4",
       "{4}"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question101.jpg"
   },
   {
     "id": "ee-102",
@@ -1349,7 +1406,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "3",
       "2"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question110.jpg"
   },
   {
     "id": "ee-111",
@@ -1385,7 +1443,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "wszystkie elementy tablicy, które są podzielne przez 3",
       "wszystkie nieparzyste elementy tablicy"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question113.jpg"
   },
   {
     "id": "ee-114",
@@ -1397,7 +1456,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "kaskadowy",
       "spiralny"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question114.jpg"
   },
   {
     "id": "ee-115",
@@ -1421,7 +1481,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "mają ten sam kolor czcionki",
       "są w nich ustawione te same wartości domyślne"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question116.jpg"
   },
   {
     "id": "ee-117",
@@ -1445,7 +1506,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "pojedynczego wylosowania znaki z podanej puli znaków",
       "wygenerowania 8-znakowego losowego napisu składającego się z liter"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question118.jpg"
   },
   {
     "id": "ee-119",
@@ -1505,7 +1567,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "nazwa1",
       "nazwa3"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question123.jpg"
   },
   {
     "id": "ee-124",
@@ -1517,7 +1580,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kod 3",
       "Kod 4"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question124.jpg"
   },
   {
     "id": "ee-125",
@@ -1529,7 +1593,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "O(1)",
       "O(n2)"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question125.jpg"
   },
   {
     "id": "ee-126",
@@ -1541,7 +1606,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kod 3",
       "Kod 4"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question126.jpg"
   },
   {
     "id": "ee-127",
@@ -1565,7 +1631,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "wyłącznik prądu",
       "stanowisko zdalnego uwalniania"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question128.jpg"
   },
   {
     "id": "ee-129",
@@ -1709,7 +1776,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "MojaTablica tab2 = new MojaTablica();",
       "int tab2 = new MojaTablica();"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question140.jpg"
   },
   {
     "id": "ee-141",
@@ -1721,7 +1789,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "1",
       "7"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question141.jpg"
   },
   {
     "id": "ee-142",
@@ -1745,7 +1814,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "przyciski są ułożone poziomo jeden obok drugiego.",
       "obraz jest po lewej stronie, a pozostałe elementy po prawej."
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question143.jpg"
   },
   {
     "id": "ee-144",
@@ -1793,7 +1863,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "pracownik",
       "operator=="
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question147.jpg"
   },
   {
     "id": "ee-148",
@@ -1805,7 +1876,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "pobrać z Internetu w momencie odsłony strony i zastosować bibliotekę jQuery.",
       "zadeklarować własną funkcję JavaScript o nazwie min.js."
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question148.jpg"
   },
   {
     "id": "ee-149",
@@ -1817,7 +1889,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "rzeczywista podzielna przez 1OOO.",
       "pseudolosowa nie większa niż 999."
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question149.jpg"
   },
   {
     "id": "ee-150",
@@ -1829,7 +1902,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Funkcja zwraca wartość, a nie powinna jej zwracać.",
       "Zmienna x powinna być inicjowana wartością wynoszącą 1 a nie O."
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question150.jpg"
   },
   {
     "id": "ee-151",
@@ -1841,7 +1915,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kod3",
       "Kod4"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question151.jpg"
   },
   {
     "id": "ee-152",
@@ -1853,7 +1928,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "nieprawidłowym warunku pętli, który sprawia, że pętla nigdy się nie wykona",
       "nieprawidłowym warunku pętli, który sprawia, że pętla jest nieskończona"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question152.jpg"
   },
   {
     "id": "ee-153",
@@ -1865,7 +1941,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Interfejsu",
       "Bezpieczeństwa"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question153.jpg"
   },
   {
     "id": "ee-154",
@@ -1889,7 +1966,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "$",
       "."
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question155.jpg"
   },
   {
     "id": "ee-156",
@@ -1913,7 +1991,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kod3",
       "Kod4"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question157.jpg"
   },
   {
     "id": "ee-158",
@@ -1925,7 +2004,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "// wypełnienie elementu tablicy",
       "# wyswietlenie elementu tablicy"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question158.jpg"
   },
   {
     "id": "ee-159",
@@ -1937,7 +2017,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "funkcję, która przepisuje do zmiennych f lub e dane z pola &lt;input&gt; formularza.",
       "funkcję wypełniającą dane w formularzu podczas jego inicjacji."
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question159.jpg"
   },
   {
     "id": "ee-160",
@@ -1961,7 +2042,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Unfocused",
       "SizeChanged"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question161.jpg"
   },
   {
     "id": "ee-162",
@@ -1997,7 +2079,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "utworzenie kopii istniejącego repozytorium jedynie z rewizją zapisaną pod nazwą first commit",
       "rozpoczęcie sesji z istniejącym repozytorium i pobranie kodu projektu do lokalnego folderu"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question164.jpg"
   },
   {
     "id": "ee-165",
@@ -2009,7 +2092,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Najmniejszej Wspólnej Wielokrotności",
       "Największego Wspólnego Dzielnika"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question165.jpg"
   },
   {
     "id": "ee-166",
@@ -2033,7 +2117,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Definicja 3",
       "Definicja 4"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question167.jpg"
   },
   {
     "id": "ee-168",
@@ -2045,7 +2130,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Dekorator",
       "Kompozyt"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question168.jpg"
   },
   {
     "id": "ee-169",
@@ -2093,7 +2179,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "kod 3",
       "kod 4"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question172.jpg"
   },
   {
     "id": "ee-173",
@@ -2117,7 +2204,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "kod 3",
       "kod 4"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question174.jpg"
   },
   {
     "id": "ee-175",
@@ -2153,7 +2241,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Symfony",
       "Bootstrap"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question177.jpg"
   },
   {
     "id": "ee-178",
@@ -2177,7 +2266,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "11",
       "20"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question179.jpg"
   },
   {
     "id": "ee-180",
@@ -2189,7 +2279,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Rysunek 3",
       "Rysunek 4"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question180.jpg"
   },
   {
     "id": "ee-181",
@@ -2201,7 +2292,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "jest klasą bazową (nie dziedziczy po żadnej klasie).",
       "dziedziczy po Vehide"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question181.jpg"
   },
   {
     "id": "ee-182",
@@ -2213,7 +2305,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Spinner",
       "RatinoBar"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question182.jpg"
   },
   {
     "id": "ee-183",
@@ -2237,7 +2330,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "w celu zmiany lub remiksowania",
       "pod warunkiem udostępnienia go na tej samej licencji"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question184.jpg"
   },
   {
     "id": "ee-185",
@@ -2261,7 +2355,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Jest 8 znakowe lub dłuższe oraz zawiera małe i wielkie litery oraz cyfry",
       "Może zawierał małe i wielkie litery oraz cyfry"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question186.jpg"
   },
   {
     "id": "ee-187",
@@ -2273,7 +2368,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "wciśnięcia przycisku",
       "wybrania daty"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question187.jpg"
   },
   {
     "id": "ee-188",
@@ -2297,7 +2393,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "przez scalanie",
       "kubełkowego"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question189.jpg"
   },
   {
     "id": "ee-190",
@@ -2321,7 +2418,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Kod 3",
       "Kod 4"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question191.jpg"
   },
   {
     "id": "ee-192",
@@ -2357,7 +2455,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Patryk",
       "Ewa"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question194.jpg"
   },
   {
     "id": "ee-195",
@@ -2369,7 +2468,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "2, 2, 2, 2, 2, 2, 2, 2, 2, 2",
       "O, 1, 2, 3, 4, 5, 6, 7, 8, 9"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question195.jpg"
   },
   {
     "id": "ee-196",
@@ -2405,7 +2505,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Rysunek 3",
       "Rysunek 4"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question198.jpg"
   },
   {
     "id": "ee-199",
@@ -2417,7 +2518,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "stos",
       "tablicę asocjacyjną (słownik)"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question199.jpg"
   },
   {
     "id": "ee-200",
@@ -2429,7 +2531,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "jest ona dostępna w programie głównym i może być wołana na rzecz instancji klasy Kalkulator",
       "nie jest ona dostępna z poziomu klas, które są zaprzyjaźnione z klasą Kalkulator"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question200.jpg"
   },
   {
     "id": "ee-201",
@@ -2453,7 +2556,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "try",
       "while"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question202.jpg"
   },
   {
     "id": "ee-203",
@@ -2465,7 +2569,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "elementy typu List",
       "liczby całkowite"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question203.jpg"
   },
   {
     "id": "ee-204",
@@ -2477,7 +2582,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "wydajnościowych",
       "użyteczności"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question204.jpg"
   },
   {
     "id": "ee-205",
@@ -2525,7 +2631,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "4 osoby",
       "2 osoby"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question208.jpg"
   },
   {
     "id": "ee-209",
@@ -2573,7 +2680,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "5",
       "5.96"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question212.jpg"
   },
   {
     "id": "ee-213",
@@ -2633,7 +2741,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "zintegrowane środowisko programistyczne",
       "szybki rozwój aplikacji"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question217.jpg"
   },
   {
     "id": "ee-218",
@@ -6677,7 +6786,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "3",
       "4"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question554.png"
   },
   {
     "id": "ee-555",
@@ -6701,7 +6811,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "niezależnie od zapisu, w zmiennej b zawsze będzie ten sam wynik",
       "jedynie stosując zapis pierwszy, zmienna a zostanie zwiększona o 1"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question556.jpg"
   },
   {
     "id": "ee-557",
@@ -6725,7 +6836,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "jeden paragraf z pierwszym elementem tablicy tags",
       "trzy paragrafy, w każdym z nich napis o treści: {tag}"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question558.jpg"
   },
   {
     "id": "ee-559",
@@ -6773,7 +6885,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "w inicjacji obiektu powinny być przekazane argumenty konstruktora",
       "pole autor jest niedostępne z tego poziomu"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question562.jpg"
   },
   {
     "id": "ee-563",
@@ -6797,7 +6910,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "inicjalizacji elementów interfejsu użytkownika",
       "usunięcia kontrolek z pamięci operacyjnej"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question564.jpg"
   },
   {
     "id": "ee-565",
@@ -6809,7 +6923,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "od każdego znaku w napisie odjąć kod 32",
       "zamienić w napisie wielkie litery na małe"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question565.jpg"
   },
   {
     "id": "ee-566",
@@ -6821,7 +6936,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Klasa2 dziedziczy po Klasa1",
       "Klasa2 jest klasą bazową"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question566.jpg"
   },
   {
     "id": "ee-567",
@@ -6893,7 +7009,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "kompilowanie kodu pod wskazaną platformę Android",
       "zarządzanie wirtualnymi dyskami emulacji systemu android"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question572.jpg"
   },
   {
     "id": "ee-573",
@@ -6905,7 +7022,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "trzy pola etykiet, dwa pola wyboru, pole opcji i dwa przyciski",
       "cztery pola edycyjne, dwa pola opcji i dwa przyciski"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question573.jpg"
   },
   {
     "id": "ee-574",
@@ -6917,7 +7035,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Instrukcja 2",
       "Instrukcja 3"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question574.jpg"
   },
   {
     "id": "ee-575",
@@ -6965,7 +7084,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Tylko funkcje mogą być zaprzyjaźnione.",
       "Funkcja zaprzyjaźniona, mimo że jest zdefiniowana na zewnątrz klasy ma dostęp do jej prywatnych elementów."
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question578.jpg"
   },
   {
     "id": "ee-579",
@@ -6989,7 +7109,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "w warunku jest przypisanie zamiast porównania",
       "warunek nie ma sensu, środowisko uruchomieniowe samo sprawdzi argument dzielenia"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question580.jpg"
   },
   {
     "id": "ee-581",
@@ -7013,7 +7134,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "przez wybieranie",
       "bąbelkowego"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question582.jpg"
   },
   {
     "id": "ee-583",
@@ -7049,7 +7171,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "wynik metody Pow wyliczyć przed pętlą",
       "zapisać kod bez pętli"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question585.jpg"
   },
   {
     "id": "ee-586",
@@ -7061,7 +7184,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "obsługę błędów",
       "wywołanie funkcji, aby zainicjować stronę w przeglądarce"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question586.jpg"
   },
   {
     "id": "ee-587",
@@ -7085,7 +7209,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "wynik dzielenia sąsiadujących elementów tablicy",
       "średnia arytmetyczna elementów tablicy"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question588.jpg"
   },
   {
     "id": "ee-589",
@@ -7109,7 +7234,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "YAML",
       "JSON"
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question590.jpg"
   },
   {
     "id": "ee-591",
@@ -7349,7 +7475,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "Klasą pochodną.",
       "Zależnością miękką."
     ],
-    "poprawna": 3
+    "poprawna": 3,
+    "img": "/theory-images/question610.jpg"
   },
   {
     "id": "ee-611",
@@ -7397,7 +7524,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "diagram przypadków użycia",
       "diagram aktywności"
     ],
-    "poprawna": 2
+    "poprawna": 2,
+    "img": "/theory-images/question614.jpg"
   },
   {
     "id": "ee-615",
@@ -7433,7 +7561,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "jest odpowiednikiem przeciążonego operatora ()",
       "jest odpowiednikiem przeciążonego operatora (type)"
     ],
-    "poprawna": 1
+    "poprawna": 1,
+    "img": "/theory-images/question617.jpg"
   },
   {
     "id": "ee-618",
@@ -7457,7 +7586,8 @@ export const THEORY_QUESTIONS: TheoryQuestion[] = [
       "metodologia pisania oprogramowania, gdzie testy wykorzystuje się do dokumentowania kodu",
       "wszystkie odpowiedzi są błędne"
     ],
-    "poprawna": 0
+    "poprawna": 0,
+    "img": "/theory-images/question619.jpg"
   },
   {
     "id": "ee-620",

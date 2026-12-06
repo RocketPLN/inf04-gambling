@@ -4,10 +4,8 @@
 Pobiera strony /inf04/pytanie/<id> (poprawna odpowiedź oznaczona klasą
 --ready--correct wprost w HTML) i zapisuje /tmp/opencode/teoria-baza.json.
 
-Grafik NIE pobieramy przy każdym scrapie — zapisujemy zdalny URL
-https://ee-informatyk.pl/src/img/quizy/inf04/*.jpg, a build-teoria.py
-przepisuje go na mirror 1:1 na naszym R2 (klon question<N>.jpg z repo
-Marmo77/egzamin-programista, MIT). UI nie zależy od hotlinku.
+Zapisujemy adresy ilustracji. build-teoria.py używa pliku z
+public/theory-images, gdy jest dostępny dla danego pytania.
 
 Uruchomienie:  python3 scripts/scrape-teoria.py [od] [do]
 Przykład:      python3 scripts/scrape-teoria.py 1 631

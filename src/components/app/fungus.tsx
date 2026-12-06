@@ -1,9 +1,4 @@
-import { useWallet } from "@/hooks/use-wallet.js";
-
 export function FungusWhisper({ variant }: { variant?: string }) {
-  // Flaga ODGRZYBIACZ ze sklepu: grzybnia znika z całej strony.
-  const { flagActive } = useWallet();
-  if (flagActive("odgrzybiacz")) return null;
   if (variant === "corner") {
     return (
       <span className="fungus-y2k" title="grzybnia czuwa...">

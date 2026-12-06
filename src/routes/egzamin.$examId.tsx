@@ -4,8 +4,6 @@ import { exams } from "../data/exams.js";
 import { DEFAULT_SEARCH, cleanSearch, validateSearch } from "../lib/search.js";
 import { PlanDetail } from "../components/app/plan-detail.jsx";
 import { Button } from "../components/ui/button.jsx";
-import { useWallet } from "../hooks/use-wallet.js";
-import { useBodyClass } from "../hooks/use-body-class.js";
 
 const examRouteApi = getRouteApi("/egzamin/$examId");
 
@@ -53,10 +51,6 @@ function ExamPage() {
   const search = examRouteApi.useSearch();
   const navigate = useNavigate();
   const exam = exams.find((e) => e.id === examId);
-
-  // TRYB SKUPIENIA ze sklepu: chowa elementy otoczki oznaczone .hide-in-focus.
-  const { flagActive } = useWallet();
-  useBodyClass("focus-mode", flagActive("tryb-skupienia"));
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
