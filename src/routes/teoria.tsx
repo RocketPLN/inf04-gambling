@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "../components/ui/button.js";
+import { Input } from "../components/ui/input.js";
 import { THEORY_CATEGORIES, THEORY_QUESTIONS, type TheoryQuestion } from "../data/theory.js";
 import "../theory.css";
 
@@ -37,17 +38,18 @@ interface AnsweredQuestion extends QuizQuestion {
   selected: number;
 }
 
+type StudyMode = "practice" | "ordered" | "test";
+
 type Session =
   | { kind: "setup" }
-  | { kind: "question"; current: QuizQuestion; remaining: QuizQuestion[]; answered: AnsweredQuestion[] }
-  | { kind: "result"; answered: AnsweredQuestion[] };
+  | { kind: "question"; mode: StudyMode; current: QuizQuestion; remaining: QuizQuestion[]; answered: AnsweredQuestion[] }
+  | { kind: "result"; mode: Exclude<StudyMode, "practice">; answered: AnsweredQuestion[] };
 
 function AnswerSheet({ session }: { session: Session }) {
-  if (session.kind === "setup") return null;
+  if (session.kind === "setup" || session.mode !== "test") return null;
 
   const { answered } = session;
   const total = answered.length + (session.kind === "question" ? session.remaining.length + 1 : 0);
-  if (total === 1) return null;
 
   return (
     <aside className="theory-sheet" aria-labelledby="theory-sheet-title">
@@ -83,7 +85,7 @@ function shuffled<T>(items: readonly T[]): T[] {
   return result;
 }
 
-function QuestionFigure({ src }: { src: string }) {
+function QuestionFigure({ src, loading }: { src: string; loading?: "lazy" }) {
   const [failed, setFailed] = useState(false);
   return failed ? (
     <p className="mt-4 text-sm text-grafit">Nie udało się wczytać grafiki do pytania.</p>
@@ -91,6 +93,7 @@ function QuestionFigure({ src }: { src: string }) {
     <img
       src={src}
       alt="Ilustracja do pytania"
+      loading={loading}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className="mt-4 max-h-96 max-w-full rounded-md border border-linia object-contain"
@@ -102,32 +105,50 @@ function TheoryPage() {
   const [pool, setPool] = useState(QUESTION_POOLS[0]);
   const [session, setSession] = useState<Session>({ kind: "setup" });
   const [selected, setSelected] = useState<number | null>(null);
+  const [startingId, setStartingId] = useState("");
+  const [invalidStartingId, setInvalidStartingId] = useState(false);
   const focusStep = useCallback((element: HTMLElement | null) => {
     element?.focus();
   }, []);
   const canStartTest = pool.questions.length >= TEST_SIZE;
-  const isPractice = session.kind === "question" && session.answered.length + session.remaining.length === 0;
-  const showPracticeResult = isPractice && selected !== null;
+  const showsImmediateFeedback = session.kind === "question" && session.mode !== "test";
+  const showPracticeResult = showsImmediateFeedback && selected !== null;
 
-  function start(count: 1 | typeof TEST_SIZE) {
-    if (pool.questions.length < count) return;
+  function start(mode: StudyMode, startIndex = 0) {
+    if (mode === "test" && !canStartTest) return;
     const previousId = session.kind === "question" ? session.current.question.id : null;
-    const questions = count === 1 && pool.questions.length > 1
+    const questions = mode === "practice" && pool.questions.length > 1
       ? pool.questions.filter((question) => question.id !== previousId)
       : pool.questions;
-    const [current, ...remaining] = shuffled(questions).slice(0, count).map((question) => ({
+    const planned = mode === "ordered"
+      ? questions.slice(startIndex)
+      : shuffled(questions).slice(0, mode === "test" ? TEST_SIZE : 1);
+    const [current, ...remaining] = planned.map((question) => ({
       question,
       order: shuffled(question.odpowiedzi.map((_, index) => index)),
     }));
+    if (!current) return;
     setSelected(null);
-    setSession({ kind: "question", current, remaining, answered: [] });
+    setSession({ kind: "question", mode, current, remaining, answered: [] });
+  }
+
+  function startOrdered() {
+    const value = startingId.trim().toLowerCase();
+    const id = /^\d+$/.test(value) ? `ee-${value}` : value;
+    const startIndex = id ? pool.questions.findIndex((question) => question.id === id) : 0;
+    if (startIndex < 0) {
+      setInvalidStartingId(true);
+      return;
+    }
+    start("ordered", startIndex);
   }
 
   function submit() {
-    if (session.kind !== "question" || isPractice || selected === null) return;
-    const answered = [...session.answered, { ...session.current, selected }];
-    const [current, ...remaining] = session.remaining;
-    setSession(current ? { kind: "question", current, remaining, answered } : { kind: "result", answered });
+    if (session.kind !== "question" || session.mode === "practice" || selected === null) return;
+    const { mode, current: question, remaining: queue } = session;
+    const answered = [...session.answered, { ...question, selected }];
+    const [current, ...remaining] = queue;
+    setSession(current ? { kind: "question", mode, current, remaining, answered } : { kind: "result", mode, answered });
     setSelected(null);
   }
 
@@ -139,7 +160,6 @@ function TheoryPage() {
     <div className="theory">
       <header className="theory-header">
         <h1>Teoria INF.04</h1>
-        {session.kind === "setup" && <p>Wylosuj jedno pytanie lub rozwiąż test z wybranej puli.</p>}
       </header>
 
       <div className={`theory-layout${session.kind === "setup" ? " theory-layout-setup" : ""}`}>
@@ -155,12 +175,39 @@ function TheoryPage() {
                       {canStartTest ? "40 pytań bez powtórek. Wynik na końcu." : "Aby rozpocząć test, wybierz pulę z co najmniej 40 pytaniami."}
                     </p>
                   </div>
-                  <Button className="theory-primary" onClick={() => start(TEST_SIZE)} disabled={!canStartTest}>Rozpocznij test</Button>
+                  <Button className="theory-primary" onClick={() => start("test")} disabled={!canStartTest}>Rozpocznij test</Button>
                 </div>
                 <div className="theory-mode">
                   <div><h2>Jedno pytanie</h2><p>Sprawdź odpowiedź od razu.</p></div>
-                  <Button variant="outline" onClick={() => start(1)} disabled={pool.questions.length === 0}>Wylosuj pytanie</Button>
+                  <Button variant="outline" onClick={() => start("practice")} disabled={pool.questions.length === 0}>Wylosuj pytanie</Button>
                 </div>
+                <form className="theory-mode" onSubmit={(event) => { event.preventDefault(); startOrdered(); }}>
+                  <div><h2>Pytania po kolei</h2><p>Przejdź przez wybraną pulę i sprawdzaj odpowiedzi od razu.</p></div>
+                  <div className="w-full space-y-1">
+                    <label className="text-sm font-medium" htmlFor="theory-start-id">ID pytania (opcjonalnie)</label>
+                    <Input
+                      id="theory-start-id"
+                      list="theory-pool-ids"
+                      value={startingId}
+                      placeholder="np. ee-42"
+                      aria-invalid={invalidStartingId}
+                      aria-describedby="theory-start-id-message"
+                      onChange={(event) => {
+                        setStartingId(event.target.value);
+                        setInvalidStartingId(false);
+                      }}
+                    />
+                    <datalist id="theory-pool-ids">
+                      {pool.questions.map(({ id }) => <option key={id} value={id} />)}
+                    </datalist>
+                    <p id="theory-start-id-message" role="status">
+                      {invalidStartingId
+                        ? <span className="text-pieczatka">W wybranej puli nie ma pytania o tym ID.</span>
+                        : "Zostaw puste, aby zacząć od pierwszego pytania."}
+                    </p>
+                  </div>
+                  <Button variant="outline" type="submit" disabled={pool.questions.length === 0}>Rozwiązuj po kolei</Button>
+                </form>
               </div>
             </div>
             <fieldset className="theory-pools">
@@ -173,7 +220,10 @@ function TheoryPage() {
                       type="radio"
                       name="theory-pool"
                       checked={pool.id === option.id}
-                      onChange={() => setPool(option)}
+                      onChange={() => {
+                        setPool(option);
+                        setInvalidStartingId(false);
+                      }}
                     />
                     <span>{option.name}</span>
                     <span className="theory-pool-count">{option.questions.length}<span className="sr-only"> w puli</span></span>
@@ -188,8 +238,9 @@ function TheoryPage() {
           <form className="theory-main" onSubmit={(event) => { event.preventDefault(); submit(); }}>
             <div className="theory-question-meta">
               <p aria-live="polite">
-                {isPractice ? "Jedno pytanie" : `Pytanie ${session.answered.length + 1} z ${session.answered.length + 1 + session.remaining.length}`}
+                {session.mode === "practice" ? "Jedno pytanie" : `Pytanie ${session.answered.length + 1} z ${session.answered.length + 1 + session.remaining.length}`}
               </p>
+              {session.mode === "ordered" && <p className="font-mono">ID {session.current.question.id}</p>}
               <p>{CATEGORIES.get(session.current.question.kat)}</p>
             </div>
             <fieldset key={session.current.question.id} className="min-w-0">
@@ -209,7 +260,7 @@ function TheoryPage() {
                       <span className="min-w-0 whitespace-pre-wrap break-words">{session.current.question.odpowiedzi[index]}</span>
                     </>
                   );
-                  if (isPractice) {
+                  if (showsImmediateFeedback) {
                     const state = showPracticeResult && index === session.current.question.poprawna
                       ? "correct"
                       : showPracticeResult && index === selected ? "incorrect" : undefined;
@@ -255,8 +306,15 @@ function TheoryPage() {
               </div>
             )}
             <div className="theory-actions">
-              {showPracticeResult && <Button className="theory-primary" type="button" onClick={() => start(1)}>Następne pytanie</Button>}
-              {!isPractice && (
+              {session.mode === "practice" && showPracticeResult && (
+                <Button className="theory-primary" type="button" onClick={() => start("practice")}>Następne pytanie</Button>
+              )}
+              {session.mode === "ordered" && showPracticeResult && (
+                <Button className="theory-primary" type="submit">
+                  {session.remaining.length ? "Następne pytanie" : "Zobacz podsumowanie"}
+                </Button>
+              )}
+              {session.mode === "test" && (
                 <Button className="theory-primary" type="submit" disabled={selected === null}>
                   {session.remaining.length ? "Zatwierdź i przejdź dalej" : "Sprawdź wynik"}
                 </Button>
@@ -274,8 +332,8 @@ function TheoryPage() {
               <span>Poprawne odpowiedzi</span>
             </p>
             <div className="theory-actions">
-              <Button className="theory-primary" onClick={() => start(TEST_SIZE)}>
-                Rozpocznij kolejny test
+              <Button className="theory-primary" onClick={() => start(session.mode)}>
+                {session.mode === "test" ? "Rozpocznij kolejny test" : "Zacznij od początku"}
               </Button>
               <Button variant="outline" onClick={() => setSession({ kind: "setup" })}>Wróć do wyboru</Button>
             </div>
@@ -291,7 +349,7 @@ function TheoryPage() {
                       <span className="theory-review-question">{question.tresc}</span>
                     </summary>
                     <div className="space-y-2 border-t border-linia p-3 text-sm">
-                      {question.img && <QuestionFigure src={question.img} />}
+                      {question.img && <QuestionFigure src={question.img} loading="lazy" />}
                       <p className="whitespace-pre-wrap break-words"><strong>Twoja odpowiedź:</strong> {question.odpowiedzi[selected]}</p>
                       <p className="whitespace-pre-wrap break-words"><strong>Poprawna odpowiedź:</strong> {question.odpowiedzi[question.poprawna]}</p>
                       {question.wyjasnienie && <p className="whitespace-pre-wrap break-words text-grafit">{question.wyjasnienie}</p>}
