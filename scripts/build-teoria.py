@@ -1,38 +1,32 @@
 #!/usr/bin/env python3
-"""Buduje src/data/theory.ts z surowej bazy (/tmp/opencode/teoria-baza.json).
-
-Klasyfikuje pytania do kategorii strony /teoria heurystyką słów kluczowych,
-drukuje rozkład i pytania bez dopasowania.
-Uruchomienie:  python3 scripts/build-teoria.py
-Gdy surowej bazy nie ma w /tmp, klasyfikuje na nowo pytania wyciągnięte
-z istniejącego src/data/theory.ts (ten sam kształt pól, id bez prefiksu "ee-").
-"""
+"""Importuje bank INF.04 z publicznych plików quizu Ogarnij Egzamin."""
 import json
-import os
 import re
 from collections import Counter
+from html import escape, unescape
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
-SRC = "/tmp/opencode/teoria-baza.json"
-DST = "src/data/theory.ts"
-
-IMAGE_DIR = Path("public/theory-images")
-
-
-def question_image(question):
-    for extension in (".jpg", ".png"):
-        filename = f"question{question['id']}{extension}"
-        if (IMAGE_DIR / filename).is_file():
-            return f"/theory-images/{filename}"
-    return question.get("img")
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://ogarnijegzamin.pl"
+R2_ORIGIN = "https://pub-bf64d570b3ab4d7b8df0c4ffe64d014e.r2.dev"
+DESTINATION = ROOT / "src/data/theory.ts"
+MEDIA_PREFIX = "/theory-images/ogarnij/"
+MEDIA_TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4"}
+MEDIA_PATH = re.compile(r"/images/[a-zA-Z0-9_-]+\.(?:jpg|png|mp4)\Z")
+CODE_BLOCK = re.compile(r"(<pre\b[^>]*>.*?</pre\s*>)", re.IGNORECASE | re.DOTALL)
+LAYOUT_TAG = re.compile(r"(</?(?:br|table|thead|tbody|tr|th|td|code)(?=[\s/>])[^>]*>)", re.IGNORECASE)
+BLOCK_START = re.compile(r"<(?:pre|table)\b", re.IGNORECASE)
 
 # Kolejność = priorytet (pierwsze trafienie wygrywa).
 RULES = [
-    ("bhp", ["wypadek przy pracy", "wypadku", "natężenie dźwięku", "db", "bhp",
+    ("bhp", ["wypadek przy pracy", "wypadku", "natężenie dźwięku", "bhp",
              "ergonom", "zagrożen", "ochrony zbiorowej", "ochrona zbiorowa",
              "prawa autorskie", "niezbywalne", "majątkowe", "osobiste",
              "rodo", "danych osobowych", "creative commons", "niejawne",
-             "stanowisku pracy", "pierwsza pomoc", "p.poż", "przeciwpożarow",
+             "stanowisku pracy", "pierwsza pomoc", "resuscyta", "p.poż", "przeciwpożarow",
              "poszkodowan", "pozycji bocznej", "gaśnic", "alarmow"]),
     ("sql", ["sql", "baza danych", "bazodan", "nosql", "relacyjn", "orm",
              "tabela", "rekord", "klucz główny", "klucz obcy", "zapytanie",
@@ -50,7 +44,7 @@ RULES = [
                 "layout", "widżet", "aktywności", "activity", "responsive",
                 "komórk"]),
     ("sieci", ["sieci", "sieć", "dns", "tcp", "udp", "ipv4", "ipv6",
-               "adres ip", "adresy ip", "numer ip", "router", "switch",
+               "adres ip", "adresy ip", "numer ip", "router",
                "modem", "ethernet", "wifi", "wi-fi", "wlan", "protok",
                "maska podsieci", "podsiec", "brama domyślna", "firewall",
                "zapora", "transmisj", "kabel", "topologi",
@@ -94,67 +88,134 @@ RULES = [
 FALLBACK = "cpp"  # języki/kod ogólny: typy, pętle, operatory, kompilatory...
 
 
-def kat(q):
-    hay = (q["tresc"] + " " + " ".join(q["odpowiedzi"])).lower()
-    for cid, words in RULES:
-        if any(w in hay for w in words):
-            return cid
+def category(title, answers):
+    for text in (title, " ".join(answers)):
+        text = text.lower()
+        for cid, words in RULES:
+            if any(word in text for word in words):
+                return cid
     return FALLBACK
 
 
-def resolve_question_block(txt):
-    """Zwraca (prefix, json_text) dla bloku THEORY_QUESTIONS, obsługuje formę z typem."""
-    m = re.search(r"export const THEORY_QUESTIONS[^\n]*? = ", txt)
-    if not m:
-        return None, None
-    prefix = txt[: m.end()]
-    json_text = txt[m.end():]
-    end = json_text.index("\n];")
-    return prefix, json_text[: end + 3]
+def decode(text):
+    return unescape(unescape(text)).replace("\r\n", "\n")
 
 
-def load_baza():
-    """Surowa baza z /tmp, a gdy jej brak — pytania z dotychczasowego theory.ts."""
-    if os.path.exists(SRC):
-        return json.load(open(SRC, encoding="utf-8"))
-    _, json_text = resolve_question_block(open(DST, encoding="utf-8").read())
-    out = []
-    for q in json.loads(json_text):
-        if q["id"].startswith("ee-"):
-            q["id"] = q["id"][3:]
-        out.append(q)
-    print("Uwaga: brak", SRC, "— klasyfikuję na nowo pytania z", DST)
-    return out
+def plain(text):
+    return decode(re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)).strip()
+
+
+def layout_tag(tag):
+    name = re.match(r"</?([a-z]+)", tag, re.IGNORECASE)[1].lower()
+    if tag.startswith("</"):
+        return f"</{name}>"
+    if name not in ("th", "td"):
+        return f"<{name}>"
+    spans = re.findall(r'\b(colspan|rowspan)="([1-9][0-9]?)"', tag, re.IGNORECASE)
+    attributes = "".join(f' {key.lower()}="{value}"' for key, value in spans)
+    return f"<{name}{attributes}>"
+
+
+def format_question(text):
+    if not BLOCK_START.search(text) and "<code>" not in text:
+        return plain(text), None
+
+    segments = CODE_BLOCK.split(text)
+    html = []
+    for index, segment in enumerate(segments):
+        if index % 2:
+            code = re.sub(r"^<pre\b[^>]*>|</pre\s*>$", "", segment, flags=re.IGNORECASE)
+            html.append("<pre>" + escape(decode(code)) + "</pre>")
+            continue
+        parts = LAYOUT_TAG.split(segment)
+        html.extend(layout_tag(part) if i % 2 else escape(decode(part)) for i, part in enumerate(parts))
+
+    title = BLOCK_START.split(text, maxsplit=1)[0]
+    return plain(LAYOUT_TAG.sub(" ", title)) or plain(LAYOUT_TAG.sub(" ", CODE_BLOCK.sub(" ", text))), "".join(html)
+
+
+def request(url, method="GET"):
+    return urlopen(Request(url, headers={"User-Agent": "INF04-Portal/1.0"}, method=method), timeout=30)
+
+
+def load_json_asset(filename, variable):
+    with request(f"{ORIGIN}/data/quizy/{filename}") as response:
+        body = response.read().decode("utf-8-sig").strip()
+    prefix = f"var {variable}="
+    if not body.startswith(prefix) or not body.endswith(";"):
+        raise ValueError(f"Nieoczekiwany format {filename}")
+    return json.loads(body[len(prefix):-1])
+
+
+def question_media(path):
+    if not MEDIA_PATH.fullmatch(path):
+        raise ValueError(f"Nieobsługiwana ścieżka multimediów: {path!r}")
+    name = Path(path).name
+    expected = MEDIA_TYPES[Path(path).suffix]
+    key = MEDIA_PREFIX + name
+    url = R2_ORIGIN + key
+    try:
+        with request(url, method="HEAD") as response:
+            if response.headers.get_content_type() != expected or int(response.headers.get("Content-Length", 0)) <= 0:
+                raise ValueError(f"Nieprawidłowe multimedia w R2: {key}")
+    except HTTPError as error:
+        if error.code == 404:
+            raise ValueError(f"Wgraj {path} do bucketa inf04 pod kluczem {key.lstrip('/')} i ponów import.") from error
+        raise
+    return {"kind": "video" if expected == "video/mp4" else "image", "src": url}
+
+
+def write_atomic(path, data):
+    with NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        temporary.write_bytes(data)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def main():
-    baza = load_baza()
-    out = []
-    for q in baza:
-        image = question_image(q)
-        out.append({
-            "id": f"ee-{q['id']}",
-            "kat": kat(q),
-            "tresc": q["tresc"],
-            "odpowiedzi": q["odpowiedzi"],
-            "poprawna": q["poprawna"],
-            **({"img": image} if image else {}),
-            **({"wyjasnienie": q["wyjasnienie"]} if q.get("wyjasnienie") else {}),
-        })
-    print("ROZKŁAD:", dict(Counter(o["kat"] for o in out)))
-    print("RAZEM:", len(out))
+    questions = load_json_asset("INF_04.js", "QUIZ_Q")
+    explanations = load_json_asset("INF_04_expl.js", "QUIZ_EXPL")
+    ids = [question["id"] for question in questions]
+    if len(ids) < 40 or ids != list(range(1, len(ids) + 1)) or set(explanations) != set(map(str, ids)):
+        raise ValueError("Bank i wyjaśnienia muszą zawierać ten sam, pełny zakres identyfikatorów")
 
-    old = open(DST, encoding="utf-8").read()
-    prefix, json_text = resolve_question_block(old)
-    if prefix is None:
-        prefix = "export const THEORY_QUESTIONS: TheoryQuestion[] = "
-        tail = old
-    else:
-        tail = old[len(prefix) + len(json_text):]
-    body = json.dumps(out, ensure_ascii=False, indent=2) + ";\n"
-    with open(DST, "w", encoding="utf-8") as f:
-        f.write(prefix + body + tail)
-    print("Zapisano", DST)
+    output = []
+    for question in questions:
+        qid = question["id"]
+        title, html = format_question(question["question"])
+        answers = [plain(answer) for answer in question["answers"]]
+        explanation = plain(explanations[str(qid)])
+        if not title or not explanation or len(answers) != 4 or len(set(answers)) != 4 or not all(answers):
+            raise ValueError(f"Niepełne pytanie {qid}")
+        if question.get("alsoCorrect") or len(question["images"]) > 1:
+            raise ValueError(f"Nieobsługiwany format pytania {qid}")
+
+        entry = {
+            "id": f"inf04-{qid}",
+            "kat": category(title, answers),
+            "tresc": title,
+            "odpowiedzi": answers,
+            "poprawna": 0,
+            "wyjasnienie": explanation,
+        }
+        if html:
+            entry["trescHtml"] = html
+        if question["images"]:
+            entry["media"] = question_media(question["images"][0])
+        output.append(entry)
+
+    source = DESTINATION.read_text(encoding="utf-8")
+    prefix, marker, _ = source.partition("export const THEORY_QUESTIONS: TheoryQuestion[] = ")
+    if not marker:
+        raise ValueError(f"Brak tablicy pytań w {DESTINATION}")
+    source = prefix + marker + json.dumps(output, ensure_ascii=False, indent=2) + ";\n"
+    write_atomic(DESTINATION, source.encode("utf-8"))
+    media_count = sum("media" in question for question in output)
+    print(f"Zapisano {len(output)} pytań i {media_count} adresów multimediów z R2.")
+    print("Kategorie", dict(Counter(question["kat"] for question in output)))
 
 
 if __name__ == "__main__":

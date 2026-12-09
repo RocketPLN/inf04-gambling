@@ -48,6 +48,11 @@
 .theory-question-meta p { margin: 0; }
 .theory-question-meta p:first-child { color: var(--urzad); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .theory-question-title { display: block; max-width: 72ch; scroll-margin-top: 7rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(1.25rem, 2.8vw, 1.75rem); line-height: 1.35; font-weight: 600; letter-spacing: -.02em; }
+.theory-question-content { max-width: 100%; overflow-x: auto; }
+.theory-question-content pre { margin: .75rem 0; padding: .75rem; overflow-x: auto; border: 1px solid var(--linia); border-radius: .4rem; background: var(--kartka); font-size: .875rem; font-weight: 400; letter-spacing: normal; white-space: pre; }
+.theory-question-content table { margin: .75rem 0; border-collapse: collapse; font-size: .875rem; font-weight: 400; letter-spacing: normal; white-space: pre-wrap; }
+.theory-question-content :is(th, td) { min-width: 3rem; padding: .375rem .625rem; border: 1px solid var(--linia); text-align: left; }
+.theory-question-content code { font-size: .875em; }
 .theory-answers { display: grid; gap: .5rem; margin-top: 1.25rem; }
 .theory-answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: center; min-height: 3.25rem; padding: .625rem .75rem; border: 1px solid var(--linia); border-radius: .5rem; background: var(--kartka); overflow-wrap: anywhere; text-align: left; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease; }
 .theory-answer:not(:disabled):hover, .theory-answer:has(:checked) { border-color: var(--urzad); background: var(--theory-selected); }
