@@ -9,7 +9,6 @@
 }
 .theory-header { padding: clamp(1.25rem, 3vw, 2.5rem) 0 1.5rem; }
 .theory-header h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.045em; }
-.theory-header p { max-width: 56ch; margin: .625rem 0 0; color: var(--grafit); font-size: 1rem; }
 .theory-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1rem; }
 .theory-main, .theory-sheet { min-width: 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--linia); border-radius: .75rem; background: var(--theory-panel); box-shadow: var(--theory-shadow); }
 .theory-layout-setup { gap: 1.25rem; }
@@ -27,7 +26,7 @@
 .theory-pool:has(:checked), .theory-pool:hover { border-color: var(--urzad); background: var(--theory-selected); }
 .theory-pool-count { color: var(--grafit); font: 500 .75rem var(--font-mono); font-variant-numeric: tabular-nums; }
 .theory-modes { display: grid; gap: .75rem; }
-.theory-mode { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1.125rem; min-height: 10.5rem; padding: 1.125rem; border: 1px solid var(--linia); border-radius: .625rem; background: var(--theory-panel-soft); }
+.theory-mode { display: flex; flex-direction: column; align-items: flex-start; gap: 1.125rem; padding: 1.125rem; border: 1px solid var(--linia); border-radius: .625rem; background: var(--theory-panel-soft); }
 .theory-mode:first-child { border-left: 3px solid var(--urzad); }
 .theory-mode h2, .theory-sheet h2 { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; }
 .theory-mode p { margin: .3rem 0 0; color: var(--grafit); font-size: .9rem; }
@@ -77,13 +76,12 @@
   .theory-layout-setup > .theory-main { grid-template-columns: minmax(15rem, .85fr) minmax(0, 1.15fr); align-items: start; gap: 2rem; padding: clamp(1.5rem, 3vw, 2.25rem); }
   .theory-modes { grid-template-columns: 1fr; }
   .theory-pool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .theory-mode { min-height: 12rem; }
   .theory-sheet { position: sticky; top: 5rem; }
 }
 @media (max-width: 35rem) {
   .theory-header { padding-top: 1rem; }
   .theory-layout-setup > .theory-main { padding: .875rem; gap: 1.125rem; }
-  .theory-mode { min-height: 0; padding: .875rem; }
+  .theory-mode { padding: .875rem; }
   .theory-modes { gap: .625rem; }
   .theory-pool { min-height: 2.5rem; padding: .5rem .625rem; }
   .theory-actions > button { flex: 1 1 100%; }
