@@ -85,18 +85,31 @@ function shuffled<T>(items: readonly T[]): T[] {
   return result;
 }
 
-function QuestionFigure({ src, loading }: { src: string; loading?: "lazy" }) {
+function QuestionMedia({ media, loading }: { media: NonNullable<TheoryQuestion["media"]>; loading?: "lazy" }) {
   const [failed, setFailed] = useState(false);
-  return failed ? (
-    <p className="mt-4 text-sm text-grafit">Nie udało się wczytać grafiki do pytania.</p>
-  ) : (
-    <img
-      src={src}
-      alt="Ilustracja do pytania"
-      loading={loading}
-      referrerPolicy="no-referrer"
+
+  if (failed) return <p className="mt-4 text-sm text-grafit">Nie udało się wczytać pliku do pytania.</p>;
+  if (media.kind === "image") {
+    return (
+      <img
+        src={media.src}
+        alt="Ilustracja do pytania"
+        loading={loading}
+        onError={() => setFailed(true)}
+        className="mt-4 max-h-96 max-w-full rounded-md border border-linia object-contain"
+      />
+    );
+  }
+
+  return (
+    <video
+      aria-label="Film do pytania"
+      className="mt-4 max-h-96 max-w-full rounded-md border border-linia"
+      controls
+      playsInline
+      preload="none"
+      src={media.src}
       onError={() => setFailed(true)}
-      className="mt-4 max-h-96 max-w-full rounded-md border border-linia object-contain"
     />
   );
 }
@@ -134,7 +147,7 @@ function TheoryPage() {
 
   function startOrdered() {
     const value = startingId.trim().toLowerCase();
-    const id = /^\d+$/.test(value) ? `ee-${value}` : value;
+    const id = /^\d+$/.test(value) ? `inf04-${value}` : value;
     const startIndex = id ? pool.questions.findIndex((question) => question.id === id) : 0;
     if (startIndex < 0) {
       setInvalidStartingId(true);
@@ -189,7 +202,7 @@ function TheoryPage() {
                       id="theory-start-id"
                       list="theory-pool-ids"
                       value={startingId}
-                      placeholder="np. ee-42"
+                      placeholder="np. 42"
                       aria-invalid={invalidStartingId}
                       aria-describedby="theory-start-id-message"
                       onChange={(event) => {
@@ -243,15 +256,18 @@ function TheoryPage() {
               {session.mode === "ordered" && <p className="font-mono">ID {session.current.question.id}</p>}
               <p>{CATEGORIES.get(session.current.question.kat)}</p>
             </div>
-            <fieldset key={session.current.question.id} className="min-w-0">
-              <legend
+            <fieldset key={session.current.question.id} className="min-w-0" aria-labelledby="theory-question">
+              <div
+                id="theory-question"
                 ref={focusStep}
                 tabIndex={-1}
                 className="theory-question-title"
               >
-                {session.current.question.tresc}
-              </legend>
-              {session.current.question.img && <QuestionFigure src={session.current.question.img} />}
+                {session.current.question.trescHtml ? (
+                  <div className="theory-question-content" dangerouslySetInnerHTML={{ __html: session.current.question.trescHtml }} />
+                ) : session.current.question.tresc}
+              </div>
+              {session.current.question.media && <QuestionMedia media={session.current.question.media} />}
               <div className="theory-answers">
                 {session.current.order.map((index, position) => {
                   const content = (
@@ -300,9 +316,7 @@ function TheoryPage() {
                 <p className="whitespace-pre-wrap break-words">
                   <strong>Poprawna odpowiedź:</strong> {session.current.question.odpowiedzi[session.current.question.poprawna]}
                 </p>
-                {session.current.question.wyjasnienie && (
-                  <p className="whitespace-pre-wrap break-words text-grafit">{session.current.question.wyjasnienie}</p>
-                )}
+                <p className="whitespace-pre-wrap break-words text-grafit">{session.current.question.wyjasnienie}</p>
               </div>
             )}
             <div className="theory-actions">
@@ -349,10 +363,11 @@ function TheoryPage() {
                       <span className="theory-review-question">{question.tresc}</span>
                     </summary>
                     <div className="space-y-2 border-t border-linia p-3 text-sm">
-                      {question.img && <QuestionFigure src={question.img} loading="lazy" />}
+                      {question.trescHtml && <div className="theory-question-content" dangerouslySetInnerHTML={{ __html: question.trescHtml }} />}
+                      {question.media && <QuestionMedia media={question.media} loading="lazy" />}
                       <p className="whitespace-pre-wrap break-words"><strong>Twoja odpowiedź:</strong> {question.odpowiedzi[selected]}</p>
                       <p className="whitespace-pre-wrap break-words"><strong>Poprawna odpowiedź:</strong> {question.odpowiedzi[question.poprawna]}</p>
-                      {question.wyjasnienie && <p className="whitespace-pre-wrap break-words text-grafit">{question.wyjasnienie}</p>}
+                      <p className="whitespace-pre-wrap break-words text-grafit">{question.wyjasnienie}</p>
                     </div>
                   </details>
                 </li>
@@ -363,7 +378,12 @@ function TheoryPage() {
         <AnswerSheet session={session} />
       </div>
 
-      <p className="theory-source">Źródło pytań: ee-informatyk.pl</p>
+      <p className="theory-source">
+        Pytania, odpowiedzi i wyjaśnienia pochodzą z{" "}
+        <a className="text-urzad underline" href="https://ogarnijegzamin.pl/quiz/inf-04">Ogarnij Egzamin</a>.
+        Pytania INF.04 znajdziesz też na{" "}
+        <a className="text-urzad underline" href="https://zawodowe.edu.pl/technik-programista/INF.04/">zawodowe.edu.pl</a>.
+      </p>
     </div>
   );
 }
