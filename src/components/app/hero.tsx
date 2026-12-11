@@ -1,25 +1,19 @@
-import { Link } from "@tanstack/react-router";
-import { DEFAULT_SEARCH } from "@/lib/search.js";
+import type { ReactNode } from "react";
 
-export interface HeroProps {
-  yearFrom: number;
-  yearTo: number;
+interface HeroProps {
+  title: string;
+  description: string;
+  children?: ReactNode;
 }
 
-export function Hero({ yearFrom, yearTo }: HeroProps) {
+export function Hero({ title, description, children }: HeroProps) {
   return (
-    <section className="border-b border-linia pb-5">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <div>
-          <h1 className="m-0 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em] text-atrament">Arkusze INF.04</h1>
-          <p className="m-0 mt-2 max-w-[58ch] text-sm leading-relaxed text-grafit">
-            Egzaminy praktyczne technika programisty z lat {yearFrom}–{yearTo}.
-          </p>
-        </div>
-        <Link to="/teoria" search={DEFAULT_SEARCH} className="text-sm font-medium text-urzad underline underline-offset-4 hover:text-atrament focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-urzad">
-          Przejdź do ćwiczeń z teorii
-        </Link>
+    <header className="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
+      <div>
+        <h1 className="text-[clamp(2rem,4vw,2.875rem)] leading-[1.1] font-semibold tracking-[-0.045em]">{title}</h1>
+        <p className="mt-2 text-sm text-grafit sm:text-base">{description}</p>
       </div>
-    </section>
+      {children}
+    </header>
   );
 }

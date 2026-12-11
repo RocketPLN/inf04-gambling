@@ -1,15 +1,18 @@
 import type { ExamSession } from "../data/exams.js";
+import { EXAM_KINDS, type ExamKindFilter } from "./exam-kind.js";
 
 export type YearFilter = string;
 export type SessionFilter = ExamSession | "all";
 
 export interface ExamSearch {
+  kind: ExamKindFilter;
   q: string;
   year: YearFilter;
   session: SessionFilter;
 }
 
 export const DEFAULT_SEARCH: ExamSearch = {
+  kind: "all",
   q: "",
   year: "all",
   session: "all",
@@ -27,11 +30,13 @@ export function validateSearch(search: Record<string, unknown>): ExamSearch {
     search.session === "styczeń" || search.session === "czerwiec"
       ? search.session
       : DEFAULT_SEARCH.session;
-  return { q, year, session };
+  const kind = EXAM_KINDS.find(({ id }) => id === search.kind)?.id ?? "all";
+  return { q, year, session, kind };
 }
 
 export function isDefaultSearch(search: Partial<ExamSearch>): boolean {
   return (
+    (search.kind ?? DEFAULT_SEARCH.kind) === DEFAULT_SEARCH.kind &&
     (search.q ?? DEFAULT_SEARCH.q) === DEFAULT_SEARCH.q &&
     (search.year ?? DEFAULT_SEARCH.year) === DEFAULT_SEARCH.year &&
     (search.session ?? DEFAULT_SEARCH.session) === DEFAULT_SEARCH.session
@@ -43,12 +48,5 @@ export function isDefaultSearch(search: Partial<ExamSearch>): boolean {
 // więc efekt jest identyczny jak "tylko zmienione parametry", a typ Link/navigate
 // wymaga pełnego ExamSearch (Partial ani {} nie przechodzą).
 export function cleanSearch(search: Partial<ExamSearch>): ExamSearch {
-  const q = search.q ?? DEFAULT_SEARCH.q;
-  const year = search.year ?? DEFAULT_SEARCH.year;
-  const session = search.session ?? DEFAULT_SEARCH.session;
-  const out: ExamSearch = { ...DEFAULT_SEARCH };
-  if (q !== DEFAULT_SEARCH.q) out.q = q;
-  if (String(year) !== String(DEFAULT_SEARCH.year)) out.year = String(year);
-  if (session !== DEFAULT_SEARCH.session) out.session = session;
-  return out;
+  return validateSearch({ ...search });
 }

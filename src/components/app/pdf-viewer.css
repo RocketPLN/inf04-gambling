@@ -1,0 +1,12 @@
+@import "pdfjs-dist/web/pdf_viewer.css" layer(pdfjs);
+
+.pdfViewer {
+  --page-margin: 0 auto 1rem;
+  --page-border: none;
+  padding-block: 1rem;
+  color-scheme: light;
+}
+
+.pdfViewer .page {
+  box-shadow: 0 1px 5px rgb(0 0 0 / 18%);
+}

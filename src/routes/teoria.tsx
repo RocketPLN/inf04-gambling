@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, ClipboardList, ListOrdered, Shuffle } from "lucide-react";
+import { Hero } from "../components/app/hero.js";
 import { Button } from "../components/ui/button.js";
 import { Input } from "../components/ui/input.js";
 import { THEORY_CATEGORIES, THEORY_QUESTIONS, type TheoryQuestion } from "../data/theory.js";
@@ -40,6 +42,12 @@ interface AnsweredQuestion extends QuizQuestion {
 
 type StudyMode = "practice" | "ordered" | "test";
 
+const MODES = [
+  { id: "test", title: "Test próbny", description: `${TEST_SIZE} różnych pytań. Wynik i wyjaśnienia na końcu.`, action: "Rozpocznij test", Icon: ClipboardList },
+  { id: "practice", title: "Losowe pytanie", description: "Po każdej odpowiedzi zobaczysz wyjaśnienie.", action: "Wylosuj pytanie", Icon: Shuffle },
+  { id: "ordered", title: "Pytania po kolei", description: "Zacznij od wybranego pytania i rozwiązuj kolejne.", action: "Rozwiązuj po kolei", Icon: ListOrdered },
+] as const;
+
 type Session =
   | { kind: "setup" }
   | { kind: "question"; mode: StudyMode; current: QuizQuestion; remaining: QuizQuestion[]; answered: AnsweredQuestion[] }
@@ -57,13 +65,32 @@ function AnswerSheet({ session }: { session: Session }) {
       <p className="theory-sheet-caption">
         Zapisane odpowiedzi {answered.length} z {total}
       </p>
-      <div className="theory-sheet-grid" aria-hidden="true">
+      <div className="theory-sheet-grid">
         {Array.from({ length: total }, (_, index) => {
           const answer = answered[index];
-          const state = session.kind === "result" && answer
-            ? answer.selected === answer.question.poprawna ? "correct" : "incorrect"
-            : answer ? "answered" : session.kind === "question" && index === answered.length ? "current" : "empty";
-          return <span key={index} data-state={state}>{index + 1}</span>;
+          if (session.kind === "result") {
+            const correct = answer.selected === answer.question.poprawna;
+            return (
+              <button
+                key={index}
+                type="button"
+                data-state={correct ? "correct" : "incorrect"}
+                aria-label={`Pytanie ${index + 1}, odpowiedź ${correct ? "poprawna" : "błędna"}`}
+                onClick={() => {
+                  const details = document.getElementById(`answer-${index}`);
+                  if (details instanceof HTMLDetailsElement) {
+                    details.open = true;
+                    details.querySelector("summary")?.focus();
+                    details.scrollIntoView({ block: "start" });
+                  }
+                }}
+              >
+                {index + 1}
+              </button>
+            );
+          }
+          const state = answer ? "answered" : index === answered.length ? "current" : "empty";
+          return <span key={index} aria-hidden="true" data-state={state}>{index + 1}</span>;
         })}
       </div>
       {session.kind === "result" && (
@@ -115,6 +142,7 @@ function QuestionMedia({ media, loading }: { media: NonNullable<TheoryQuestion["
 }
 
 function TheoryPage() {
+  const [mode, setMode] = useState<StudyMode>("test");
   const [pool, setPool] = useState(QUESTION_POOLS[0]);
   const [session, setSession] = useState<Session>({ kind: "setup" });
   const [selected, setSelected] = useState<number | null>(null);
@@ -126,6 +154,11 @@ function TheoryPage() {
   const canStartTest = pool.questions.length >= TEST_SIZE;
   const showsImmediateFeedback = session.kind === "question" && session.mode !== "test";
   const showPracticeResult = showsImmediateFeedback && selected !== null;
+
+  function changePool(option: typeof pool) {
+    setPool(option);
+    setInvalidStartingId(false);
+  }
 
   function start(mode: StudyMode, startIndex = 0) {
     if (mode === "test" && !canStartTest) return;
@@ -171,80 +204,97 @@ function TheoryPage() {
 
   return (
     <div className="theory">
-      <header className="theory-header">
-        <h1>Teoria INF.04</h1>
-      </header>
+      {session.kind === "setup" ? (
+        <Hero title="Teoria INF.04" description={`Baza zawiera ${THEORY_QUESTIONS.length} pytań z ${CATEGORIES.size} kategorii.`} />
+      ) : (
+        <h1 className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          {MODES.find(({ id }) => id === session.mode)?.title}
+        </h1>
+      )}
 
-      <div className={`theory-layout${session.kind === "setup" ? " theory-layout-setup" : ""}`}>
+      <div className="theory-layout">
         {session.kind === "setup" && (
-          <section className="theory-main">
-            <div className="theory-modes-pane">
-              <p className="theory-kicker">Wybierz sposób nauki</p>
-              <div className="theory-modes">
-                <div className="theory-mode">
-                  <div>
-                    <h2>Test</h2>
-                    <p aria-live="polite">
-                      {canStartTest ? "40 pytań bez powtórek. Wynik na końcu." : "Aby rozpocząć test, wybierz pulę z co najmniej 40 pytaniami."}
-                    </p>
-                  </div>
-                  <Button className="theory-primary" onClick={() => start("test")} disabled={!canStartTest}>Rozpocznij test</Button>
-                </div>
-                <div className="theory-mode">
-                  <div><h2>Jedno pytanie</h2><p>Sprawdź odpowiedź od razu.</p></div>
-                  <Button variant="outline" onClick={() => start("practice")} disabled={pool.questions.length === 0}>Wylosuj pytanie</Button>
-                </div>
-                <form className="theory-mode" onSubmit={(event) => { event.preventDefault(); startOrdered(); }}>
-                  <div><h2>Pytania po kolei</h2><p>Przejdź przez wybraną pulę i sprawdzaj odpowiedzi od razu.</p></div>
-                  <div className="w-full space-y-1">
-                    <label className="text-sm font-medium" htmlFor="theory-start-id">ID pytania (opcjonalnie)</label>
-                    <Input
-                      id="theory-start-id"
-                      list="theory-pool-ids"
-                      value={startingId}
-                      placeholder="np. 42"
-                      aria-invalid={invalidStartingId}
-                      aria-describedby="theory-start-id-message"
-                      onChange={(event) => {
-                        setStartingId(event.target.value);
-                        setInvalidStartingId(false);
-                      }}
-                    />
-                    <datalist id="theory-pool-ids">
-                      {pool.questions.map(({ id }) => <option key={id} value={id} />)}
-                    </datalist>
-                    <p id="theory-start-id-message" role="status">
-                      {invalidStartingId
-                        ? <span className="text-pieczatka">W wybranej puli nie ma pytania o tym ID.</span>
-                        : "Zostaw puste, aby zacząć od pierwszego pytania."}
-                    </p>
-                  </div>
-                  <Button variant="outline" type="submit" disabled={pool.questions.length === 0}>Rozwiązuj po kolei</Button>
-                </form>
+          <form className="theory-setup" onSubmit={(event) => {
+            event.preventDefault();
+            if (mode === "ordered") startOrdered();
+            else start(mode);
+          }}>
+            <fieldset className="min-w-0">
+              <legend className="mb-4 text-xl font-semibold tracking-tight">Tryb nauki</legend>
+              <div className="grid gap-3">
+                {MODES.map(({ id, title, description, Icon }) => (
+                  <label key={id} className="theory-mode">
+                    <Icon className="size-6 text-urzad" aria-hidden="true" />
+                    <span>
+                      <span className="block text-base font-semibold">{title}</span>
+                      <span className="mt-1 block text-sm text-grafit">{description}</span>
+                    </span>
+                    <input type="radio" name="mode" className="size-4 accent-urzad" checked={mode === id}
+                      onChange={() => setMode(id)} />
+                  </label>
+                ))}
               </div>
-            </div>
-            <fieldset className="theory-pools">
-              <legend>Wybierz pulę pytań</legend>
-              <p className="theory-pool-current" aria-live="polite">Wybrana pula: <strong>{pool.name}</strong></p>
+              {mode === "ordered" && (
+                <div className="mt-4 space-y-2">
+                  <label className="text-sm font-medium" htmlFor="theory-start-id">ID pierwszego pytania (opcjonalnie)</label>
+                  <Input
+                    id="theory-start-id"
+                    list="theory-pool-ids"
+                    value={startingId}
+                    placeholder={`np. ${pool.questions[0]?.id ?? ""}`}
+                    aria-invalid={invalidStartingId}
+                    aria-describedby="theory-start-id-message"
+                    onChange={(event) => {
+                      setStartingId(event.target.value);
+                      setInvalidStartingId(false);
+                    }}
+                  />
+                  <datalist id="theory-pool-ids">
+                    {pool.questions.map(({ id }) => <option key={id} value={id} />)}
+                  </datalist>
+                  <p id="theory-start-id-message" role="status" className="text-sm text-grafit">
+                    {invalidStartingId
+                      ? <span className="text-pieczatka">W wybranej puli nie ma pytania o tym ID.</span>
+                      : "Zostaw puste, aby zacząć od pierwszego pytania z puli."}
+                  </p>
+                </div>
+              )}
+            </fieldset>
+            <fieldset className="min-w-0">
+              <legend className="mb-4 text-xl font-semibold tracking-tight">Pula pytań</legend>
               <div className="theory-pool-list">
                 {QUESTION_POOLS.map((option) => (
-                  <label key={option.id} className={option.id === "" ? "theory-pool theory-pool-all" : "theory-pool"}>
-                    <input
-                      type="radio"
-                      name="theory-pool"
-                      checked={pool.id === option.id}
-                      onChange={() => {
-                        setPool(option);
-                        setInvalidStartingId(false);
-                      }}
-                    />
+                  <label key={option.id} className="theory-pool">
+                    <input type="radio" name="theory-pool" className="size-4 accent-urzad"
+                      checked={pool.id === option.id} onChange={() => changePool(option)} />
                     <span>{option.name}</span>
                     <span className="theory-pool-count">{option.questions.length}<span className="sr-only"> w puli</span></span>
                   </label>
                 ))}
               </div>
+              <select aria-label="Pula pytań" value={pool.id} className="theory-pool-select"
+                onChange={(event) => changePool(QUESTION_POOLS[event.target.selectedIndex])}>
+                {QUESTION_POOLS.map((option) => (
+                  <option key={option.id} value={option.id}>{option.name} ({option.questions.length})</option>
+                ))}
+              </select>
             </fieldset>
-          </section>
+            <div className="theory-start">
+              <div aria-live="polite">
+                {mode === "test" && !canStartTest ? (
+                  <p className="text-sm text-sygnal">
+                    Test wymaga {TEST_SIZE} pytań. Wybierz większą pulę lub{" "}
+                    <button className="cursor-pointer underline underline-offset-4" type="button" onClick={() => setMode("practice")}>ćwicz po jednym pytaniu</button>.
+                  </p>
+                ) : (
+                  <p className="text-sm text-grafit"><strong className="text-atrament">{pool.name}</strong> · {pool.questions.length} pytań w puli</p>
+                )}
+              </div>
+              <Button className="min-h-12 px-6" type="submit" disabled={!pool.questions.length || (mode === "test" && !canStartTest)}>
+                {MODES.find(({ id }) => id === mode)?.action} <ArrowRight aria-hidden="true" />
+              </Button>
+            </div>
+          </form>
         )}
 
         {session.kind === "question" && (
@@ -256,6 +306,14 @@ function TheoryPage() {
               {session.mode === "ordered" && <p className="font-mono">ID {session.current.question.id}</p>}
               <p>{CATEGORIES.get(session.current.question.kat)}</p>
             </div>
+            {session.mode !== "practice" && (
+              <progress
+                className="mb-5 block h-1.5 w-full accent-urzad"
+                aria-label="Ukończone pytania"
+                value={session.answered.length}
+                max={session.answered.length + 1 + session.remaining.length}
+              />
+            )}
             <fieldset key={session.current.question.id} className="min-w-0" aria-labelledby="theory-question">
               <div
                 id="theory-question"
@@ -343,7 +401,7 @@ function TheoryPage() {
             <h2 id="quiz-result" ref={focusStep} tabIndex={-1} className="theory-question-title">Wynik</h2>
             <p className="theory-score" role="status">
               <strong>{correctCount}<span> / {session.answered.length}</span></strong>
-              <span>Poprawne odpowiedzi</span>
+              <span>Poprawne odpowiedzi · {Math.round(correctCount * 100 / session.answered.length)}%</span>
             </p>
             <div className="theory-actions">
               <Button className="theory-primary" onClick={() => start(session.mode)}>
@@ -355,7 +413,7 @@ function TheoryPage() {
             <ol className="theory-review" aria-label="Przegląd odpowiedzi">
               {session.answered.map(({ question, selected }, index) => (
                 <li key={question.id}>
-                  <details>
+                  <details id={`answer-${index}`}>
                     <summary>
                       <span className={selected === question.poprawna ? "text-doba" : "text-pieczatka"}>
                         {index + 1}. {selected === question.poprawna ? "Poprawna" : "Błędna"}
