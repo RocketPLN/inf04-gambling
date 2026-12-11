@@ -1,41 +1,112 @@
 .theory {
-  --theory-panel: var(--kartka);
   --theory-panel-soft: var(--muted);
   --theory-selected: var(--urzad-tlo);
-  --theory-shadow: 0 1px 2px rgb(21 32 51 / 5%), 0 10px 28px rgb(21 32 51 / 5%);
-  width: min(100%, 1120px);
-  margin-inline: auto;
-  color: var(--atrament);
 }
-.theory-header { padding: clamp(1.25rem, 3vw, 2.5rem) 0 1.5rem; }
-.theory-header h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.045em; }
-.theory-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1rem; }
-.theory-main, .theory-sheet { min-width: 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--linia); border-radius: .75rem; background: var(--theory-panel); box-shadow: var(--theory-shadow); }
-.theory-layout-setup { gap: 1.25rem; }
-.theory-layout-setup > .theory-main { display: grid; gap: 1.5rem; }
-.theory-modes-pane { min-width: 0; }
-.theory-kicker { margin: 0 0 .75rem; color: var(--urzad); font: 600 .75rem var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
-.theory-pool-current { margin: -.25rem 0 .75rem; color: var(--grafit); font-size: .82rem; }
-.theory-pool-current strong { color: var(--atrament); }
-.theory-pools { min-width: 0; margin: 0; padding: 0; border: 0; }
-.theory-pools legend { margin-bottom: .75rem; font-size: 1.05rem; font-weight: 600; }
-.theory-pool-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-.theory-pool { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .625rem; min-height: 2.75rem; padding: .625rem .75rem; border: 1px solid var(--linia); border-radius: .5rem; background: var(--kartka); cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease; }
-.theory-pool-all { font-weight: 600; }
-.theory-pool input { width: 1rem; height: 1rem; accent-color: var(--urzad); }
-.theory-pool:has(:checked), .theory-pool:hover { border-color: var(--urzad); background: var(--theory-selected); }
-.theory-pool-count { color: var(--grafit); font: 500 .75rem var(--font-mono); font-variant-numeric: tabular-nums; }
-.theory-modes { display: grid; gap: .75rem; }
-.theory-mode { display: flex; flex-direction: column; align-items: flex-start; gap: 1.125rem; padding: 1.125rem; border: 1px solid var(--linia); border-radius: .625rem; background: var(--theory-panel-soft); }
-.theory-mode:first-child { border-left: 3px solid var(--urzad); }
-.theory-mode h2, .theory-sheet h2 { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; }
-.theory-mode p { margin: .3rem 0 0; color: var(--grafit); font-size: .9rem; }
-.theory-primary { border-color: var(--urzad); background: var(--urzad); color: var(--primary-foreground); }
-.theory-primary:hover { background: color-mix(in srgb, var(--urzad), var(--atrament) 14%); }
+
+.theory-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.theory-main, .theory-sheet {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--linia);
+  border-radius: .75rem;
+  background: var(--kartka);
+}
+
+.theory-setup {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.theory-mode, .theory-pool {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid var(--linia);
+  border-radius: .75rem;
+  background: var(--kartka);
+  cursor: pointer;
+  transition: background-color 140ms, border-color 140ms;
+}
+
+.theory-pool-list { display: none; }
+.theory-pool-select {
+  width: 100%;
+  min-height: 3rem;
+  padding: .5rem;
+  border: 1px solid var(--input);
+  border-radius: .5rem;
+  background: var(--kartka);
+}
+
+.theory-pool {
+  min-height: 3.25rem;
+  padding: .75rem 1rem;
+  font-size: .925rem;
+  font-weight: 500;
+  border-radius: .625rem;
+}
+
+.theory-mode:hover, .theory-pool:hover { border-color: var(--urzad); }
+
+.theory-mode:has(:checked), .theory-pool:has(:checked) {
+  background: var(--theory-selected);
+  border-color: var(--urzad);
+}
+
+.theory-mode:has(:focus-visible) {
+  outline: 2px solid var(--urzad);
+  outline-offset: 3px;
+}
+
+.theory-pool-count {
+  color: var(--grafit);
+  font: 500 .8125rem var(--font-mono);
+}
+
+.theory-start {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  grid-column: 1 / -1;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linia);
+}
+
+@media (min-width: 40rem) {
+  .theory-pool-select { display: none; }
+  .theory-pool-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+  .theory-start { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+@media (min-width: 62rem) {
+  .theory-setup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: 2rem;
+  }
+  .theory-mode { min-height: 7.25rem; padding: 1.25rem; gap: 1rem; }
+}
+
+.theory-sheet h2 { font-size: 1.125rem; font-weight: 600; }
+.theory-sheet-grid button { cursor: pointer; }
+.theory-sheet-grid button:hover { outline: 1px solid currentColor; }
+.theory-review details { scroll-margin-top: 1rem; }
 .theory-sheet { padding: 1rem; }
 .theory-sheet-caption { margin: .25rem 0 0; color: var(--grafit); font-size: .82rem; }
-.theory-sheet-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .4rem; margin-top: .9rem; }
-.theory-sheet-grid span { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 1px solid var(--linia); border-radius: .3rem; background: var(--kartka); color: var(--grafit); font: 500 .72rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.theory-sheet-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin-top: .9rem; }
+.theory-sheet-grid > * { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 1px solid var(--linia); border-radius: .3rem; background: var(--kartka); color: var(--grafit); font: 500 .72rem var(--font-mono); font-variant-numeric: tabular-nums; }
 .theory-sheet-grid [data-state="current"] { outline: 2px solid var(--urzad); outline-offset: 1px; color: var(--urzad); font-weight: 700; }
 .theory-sheet-grid [data-state="answered"] { border-color: var(--urzad); background: var(--urzad); color: var(--primary-foreground); }
 .theory-sheet [data-state="correct"] { border-color: var(--doba); background: var(--doba-tlo); color: var(--doba); }
@@ -43,8 +114,20 @@
 .theory-sheet-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .75rem; }
 .theory-sheet-legend span { display: inline-flex; align-items: center; gap: .35rem; }
 .theory-sheet-legend i { width: .7rem; height: .7rem; border: 1px solid; border-radius: 2px; }
-.theory-question-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; margin-bottom: 1.125rem; padding-bottom: .75rem; border-bottom: 1px solid var(--linia); color: var(--grafit); font-size: .85rem; }
-.theory-layout:not(.theory-layout-setup) > .theory-main { width: min(100%, 52rem); margin-inline: auto; }
+.theory progress {
+  appearance: none;
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.theory progress::-webkit-progress-bar { background: var(--muted); }
+.theory progress::-webkit-progress-value { background: var(--urzad); }
+.theory progress::-moz-progress-bar { background: var(--urzad); }
+
+.theory-question-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; margin-bottom: 1.125rem; color: var(--grafit); font-size: .85rem; }
+.theory-layout:has(.theory-main):not(:has(.theory-sheet)) { max-width: 54rem; margin-inline: auto; }
 .theory-question-meta p { margin: 0; }
 .theory-question-meta p:first-child { color: var(--urzad); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .theory-question-title { display: block; max-width: 72ch; scroll-margin-top: 7rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(1.25rem, 2.8vw, 1.75rem); line-height: 1.35; font-weight: 600; letter-spacing: -.02em; }
@@ -69,7 +152,7 @@
 .theory-score strong { color: var(--atrament); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .theory-score strong span { color: var(--grafit); font-size: .5em; }
 .theory-review-title { margin: 2rem 0 .625rem; font-size: 1.125rem; font-weight: 600; }
-.theory-review { margin: 0; padding-left: 1.5rem; }
+.theory-review { margin: 0; padding-left: 0; list-style: none; }
 .theory-review li { padding-left: .25rem; border-top: 1px solid var(--linia); }
 .theory-review summary { padding: .75rem 0; cursor: pointer; font-size: .9375rem; font-weight: 500; overflow-wrap: anywhere; }
 .theory-review-question { display: block; margin-top: .25rem; color: var(--atrament); }
@@ -77,20 +160,11 @@
 .theory-source { margin: 1rem 0 0; color: var(--grafit); font-size: .8rem; }
 @media (min-width: 54rem) {
   .theory-layout:has(.theory-sheet) { grid-template-columns: minmax(0, 1fr) 17rem; }
-  .theory-layout-setup { grid-template-columns: minmax(0, 1fr); }
-  .theory-layout-setup > .theory-main { grid-template-columns: minmax(15rem, .85fr) minmax(0, 1.15fr); align-items: start; gap: 2rem; padding: clamp(1.5rem, 3vw, 2.25rem); }
-  .theory-modes { grid-template-columns: 1fr; }
-  .theory-pool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .theory-sheet { position: sticky; top: 5rem; }
+  .theory-sheet { position: sticky; top: 1.5rem; }
 }
 @media (max-width: 35rem) {
-  .theory-header { padding-top: 1rem; }
-  .theory-layout-setup > .theory-main { padding: .875rem; gap: 1.125rem; }
-  .theory-mode { padding: .875rem; }
-  .theory-modes { gap: .625rem; }
-  .theory-pool { min-height: 2.5rem; padding: .5rem .625rem; }
   .theory-actions > button { flex: 1 1 100%; }
-  .theory-sheet-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .theory-sheet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .theory-pool, .theory-answer { transition: none; }

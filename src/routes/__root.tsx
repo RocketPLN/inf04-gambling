@@ -59,7 +59,7 @@ function RootDocument({ children }: { children: ReactNode }) {
           Przejdź do treści
         </a>
         <SiteHeader />
-        <main id="tresc" tabIndex={-1} className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-8 sm:px-6 sm:py-12">
+        <main id="tresc" tabIndex={-1} className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-6 sm:px-6 sm:py-10">
           {children}
         </main>
         <SiteFooter />

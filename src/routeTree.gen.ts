@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TeoriaRouteImport } from './routes/teoria'
 import { Route as EgzaminExamIdRouteImport } from './routes/egzamin.$examId'
+import { Route as PobierzExamIdRouteImport } from './routes/pobierz.$examId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const EgzaminExamIdRoute = EgzaminExamIdRouteImport.update({
   path: '/egzamin/$examId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PobierzExamIdRoute = PobierzExamIdRouteImport.update({
+  id: '/pobierz/$examId',
+  path: '/pobierz/$examId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/teoria': typeof TeoriaRoute
   '/egzamin/$examId': typeof EgzaminExamIdRoute
+  '/pobierz/$examId': typeof PobierzExamIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/teoria': typeof TeoriaRoute
   '/egzamin/$examId': typeof EgzaminExamIdRoute
+  '/pobierz/$examId': typeof PobierzExamIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/teoria': typeof TeoriaRoute
   '/egzamin/$examId': typeof EgzaminExamIdRoute
+  '/pobierz/$examId': typeof PobierzExamIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/teoria' | '/egzamin/$examId'
+  fullPaths: '/' | '/teoria' | '/egzamin/$examId' | '/pobierz/$examId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/teoria' | '/egzamin/$examId'
-  id: '__root__' | '/' | '/teoria' | '/egzamin/$examId'
+  to: '/' | '/teoria' | '/egzamin/$examId' | '/pobierz/$examId'
+  id: '__root__' | '/' | '/teoria' | '/egzamin/$examId' | '/pobierz/$examId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TeoriaRoute: typeof TeoriaRoute
   EgzaminExamIdRoute: typeof EgzaminExamIdRoute
+  PobierzExamIdRoute: typeof PobierzExamIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EgzaminExamIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pobierz/$examId': {
+      id: '/pobierz/$examId'
+      path: '/pobierz/$examId'
+      fullPath: '/pobierz/$examId'
+      preLoaderRoute: typeof PobierzExamIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TeoriaRoute: TeoriaRoute,
   EgzaminExamIdRoute: EgzaminExamIdRoute,
+  PobierzExamIdRoute: PobierzExamIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

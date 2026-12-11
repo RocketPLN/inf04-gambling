@@ -62,6 +62,7 @@ function ExamPage() {
 
   return (
     <PlanDetail
+      key={exam.id}
       exam={exam}
       onBack={() =>
         navigate({

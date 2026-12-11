@@ -2,10 +2,12 @@ import { useMemo } from "react";
 import { createFileRoute, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { exams } from "../data/exams.js";
 import { DEFAULT_SEARCH, cleanSearch, validateSearch, type ExamSearch } from "../lib/search.js";
-import { Hero } from "../components/app/hero.jsx";
-import { ExamCard } from "../components/app/exam-card.jsx";
-import { ExamRandomizer } from "../components/app/exam-random.jsx";
-import { FiltersBar, SetupBlock, TechTags, ZipBlock } from "../components/app/filters.jsx";
+import { Hero } from "../components/app/hero.js";
+import { ExamCard } from "../components/app/exam-card.js";
+import { ExamRandomizer } from "../components/app/exam-random.js";
+import { FiltersBar, SetupBlock, ZipBlock } from "../components/app/filters.js";
+import { countByKind, EXAM_KINDS, filterByKind } from "../lib/exam-kind.js";
+import { Button } from "../components/ui/button.js";
 
 /* Liczebniki po polsku: 1 arkusz, 2–4 arkusze, 5+ arkuszy (z wyjątkami 12–14). */
 function pluralArkusze(n: number): string {
@@ -14,81 +16,71 @@ function pluralArkusze(n: number): string {
   return "arkuszy";
 }
 
+const years = [...new Set(exams.map((exam) => exam.year))].sort((a, b) => b - a);
+
 function HomePage() {
-  const { q, year, session } = Route.useSearch();
+  const search = Route.useSearch();
+  const { q, year, session, kind } = search;
   const navigate = useNavigate({ from: Route.fullPath });
 
   const setSearch = (patch: Partial<ExamSearch>) => {
     navigate({
-      search: (prev: Partial<ExamSearch>) => cleanSearch({ ...prev, ...patch }),
+      search: (prev) => cleanSearch({ ...prev, ...patch }),
+      resetScroll: false,
+      replace: patch.q !== undefined,
     });
   };
+  const clear = () => navigate({ search: DEFAULT_SEARCH, resetScroll: false });
 
-  const years = useMemo(() => [...new Set(exams.map((e) => e.year))].sort((a, b) => b - a), []);
-  const filtered = useMemo(() => {
-    return exams.filter((e) => {
-      if (year !== "all" && String(e.year) !== String(year)) return false;
-      if (session !== "all" && e.session !== session) return false;
-      if (q) {
-        const hay = `${e.title} ${e.subtitle} ${e.tech.join(" ")} ${e.plan.opis}`.toLowerCase();
-        if (!hay.includes(q.toLowerCase())) return false;
-      }
-      return true;
+  const matches = useMemo(() => {
+    const terms = q.trim().toLowerCase().split(/\s+/);
+    return exams.filter((exam) => {
+      if (year !== "all" && String(exam.year) !== year) return false;
+      if (session !== "all" && exam.session !== session) return false;
+      const text = [exam.title, exam.topic, exam.subtitle, ...exam.tech, exam.plan.opis].join(" ").toLowerCase();
+      return terms.every((term) => text.includes(term));
     });
   }, [q, year, session]);
-
-  const yearFrom = years.length > 0 ? years[years.length - 1] : 0;
-  const yearTo = years.length > 0 ? years[0] : 0;
+  const counts = { all: matches.length, ...countByKind(matches) };
+  const filtered = filterByKind(matches, kind);
 
   return (
     <>
-      <Hero yearFrom={yearFrom} yearTo={yearTo} />
-
-      <div className="mt-7 grid min-w-0 gap-8 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10">
-        <aside className="min-w-0 lg:sticky lg:top-5 lg:self-start">
-          <h2 className="mb-3 text-sm font-semibold">Filtruj arkusze</h2>
-          <FiltersBar
-            q={q}
-            year={year}
-            session={session}
-            years={years}
-            onPatch={setSearch}
-            onClear={() => navigate({ search: DEFAULT_SEARCH })}
-          />
-          <TechTags active={q} onToggle={(t) => setSearch({ q: q === t ? "" : t })} />
-          <ExamRandomizer search={cleanSearch({ q, year, session })} />
-        </aside>
-
+      <Hero title="Arkusze praktyczne" description={`Technik programista · INF.04 · ${years.at(-1)}–${years[0]}`}>
+        <ExamRandomizer search={search} pool={filtered} />
+      </Hero>
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-8">
+        <FiltersBar search={search} years={years} onPatch={setSearch} onClear={clear} />
         <section className="min-w-0" aria-label="Katalog arkuszy">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-linia pb-3">
-            <h2 className="m-0 text-lg font-semibold tracking-tight text-atrament">Katalog</h2>
-            <p className="m-0 text-sm text-grafit" role="status">
-              <span className="font-semibold text-atrament">{filtered.length}</span>{" "}
-              {pluralArkusze(filtered.length)}
-            </p>
-          </div>
-
-          <div className="mt-1 divide-y divide-linia border-b border-linia" id="grid">
-            {filtered.map((e, idx) => (
-              <ExamCard
-                key={e.id}
-                exam={e}
-                index={idx}
-                search={cleanSearch({ q, year, session })}
-              />
+          <h2 className="sr-only">Wybierz arkusz</h2>
+          <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-linia bg-muted p-1 sm:grid-cols-4" role="group" aria-label="Rodzaj aplikacji">
+            {EXAM_KINDS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={kind === id}
+                onClick={() => setSearch({ kind: id })}
+                className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-medium text-grafit transition-colors hover:text-atrament aria-pressed:bg-kartka aria-pressed:text-urzad aria-pressed:shadow-sm"
+              >
+                {label}
+                <span className="font-mono text-xs">{counts[id]}</span>
+              </button>
             ))}
           </div>
-
-          {filtered.length === 0 && (
-            <div className="mt-3 rounded-lg border border-linia bg-kartka px-4 py-8 text-center">
-              <p className="m-0 text-sm text-grafit">
-                Nic nie znaleziono dla wybranych filtrów. Sprawdź wpisane hasło albo wyczyść filtry.
-              </p>
+          <p role="status" className="sr-only">{filtered.length} {pluralArkusze(filtered.length)}</p>
+          <div className="grid gap-3" id="grid">
+            {filtered.map((exam, index) => (
+              <ExamCard key={exam.id} exam={exam} index={index} search={search} />
+            ))}
+          </div>
+          {!filtered.length && (
+            <div className="rounded-xl border border-linia bg-kartka px-4 py-12 text-center">
+              <p className="mb-4 text-grafit">Żaden arkusz nie pasuje do tych filtrów.</p>
+              <Button variant="outline" onClick={clear}>Wyczyść filtry</Button>
             </div>
           )}
         </section>
       </div>
-
       <ZipBlock exams={exams} />
       <SetupBlock />
     </>

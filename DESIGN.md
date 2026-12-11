@@ -32,7 +32,7 @@ Fokus klawiatury jest widoczny, a ustawienie ograniczenia ruchu wyłącza efekty
 
 - Katalog zachowuje `id="grid"`. Stan filtrów jest zapisany w adresie i wraca z użytkownikiem do katalogu.
 - Logo zachowuje klasę `site-logo`. `FungusWhisper` pojawia się na co piątej karcie i w wybranych sekcjach.
-- `PdfViewer` wyświetla arkusz przez natywny `iframe`. Lokalna kopia ma pierwszeństwo, a magazyn R2 jest źródłem zapasowym.
+- `PdfViewer` renderuje strony i warstwę tekstową przez PDF.js. Lokalna kopia ma pierwszeństwo. Gdy jej brakuje, serwer pobiera arkusz z R2 przez `/pobierz/$examId`.
 - Przyciski grup pozostawiają krótkie podświetlenie `.highlight-pulse` na podglądzie arkusza.
 - Wyniki arkuszy pochodzą z danych kryteriów. Notatki i oznaczenia zachowują klucze `inf04.notes.<examId>` i `inf04.mark.<examId>`.
 - Nazwy wariantów komponentów w `src/components/ui` stanowią kontrakt z ich wywołaniami.
