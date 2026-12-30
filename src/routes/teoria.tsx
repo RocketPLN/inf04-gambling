@@ -77,9 +77,8 @@ type Session =
   | {
       kind: "question";
       mode: StudyMode;
-      current: QuizQuestion;
-      remaining: QuizQuestion[];
-      answered: AnsweredQuestion[];
+      questions: (QuizQuestion & { selected?: number })[];
+      index: number;
     }
   | {
       kind: "result";
@@ -87,23 +86,25 @@ type Session =
       answered: AnsweredQuestion[];
     };
 
-function AnswerSheet({ session }: { session: Session }) {
+function AnswerSheet({ session, onNavigate }: {
+  session: Session;
+  onNavigate: (index: number) => void;
+}) {
   if (session.kind === "setup" || session.mode !== "test") return null;
 
-  const { answered } = session;
-  const total =
-    answered.length +
-    (session.kind === "question" ? session.remaining.length + 1 : 0);
+  const questions = session.kind === "result" ? session.answered : session.questions;
+  const total = questions.length;
+  const count = questions.filter((item) => item.selected !== undefined).length;
 
   return (
     <aside className="theory-sheet" aria-labelledby="theory-sheet-title">
       <h2 id="theory-sheet-title">Karta odpowiedzi</h2>
       <p className="theory-sheet-caption">
-        Zapisane odpowiedzi {answered.length} z {total}
+        Zapisane odpowiedzi {count} z {total}
       </p>
       <div className="theory-sheet-grid">
         {Array.from({ length: total }, (_, index) => {
-          const answer = answered[index];
+          const answer = questions[index];
           if (session.kind === "result") {
             const correct = answer.selected === answer.question.poprawna;
             return (
@@ -125,15 +126,19 @@ function AnswerSheet({ session }: { session: Session }) {
               </button>
             );
           }
-          const state = answer
-            ? "answered"
-            : index === answered.length
-              ? "current"
-              : "empty";
+          const current = session.index === index;
+          const saved = answer.selected !== undefined;
           return (
-            <span key={index} aria-hidden="true" data-state={state}>
+            <button
+              key={index}
+              type="button"
+              aria-current={current ? "step" : undefined}
+              aria-label={`Pytanie ${index + 1}, ${saved ? "z odpowiedzią" : "bez odpowiedzi"}`}
+              data-state={current ? "current" : saved ? "answered" : "empty"}
+              onClick={() => onNavigate(index)}
+            >
               {index + 1}
-            </span>
+            </button>
           );
         })}
       </div>
@@ -204,7 +209,11 @@ function TheoryPage() {
   const [mode, setMode] = useState<StudyMode>("test");
   const [pool, setPool] = useState(QUESTION_POOLS[0]);
   const [session, setSession] = useState<Session>({ kind: "setup" });
-  const [selected, setSelected] = useState<number | null>(null);
+  const current = session.kind === "question" ? session.questions[session.index] : null;
+  const selected = current?.selected ?? null;
+  const firstEmpty = session.kind === "question"
+    ? session.questions.findIndex((item) => item.selected === undefined)
+    : -1;
   const [startingId, setStartingId] = useState("");
   const [invalidStartingId, setInvalidStartingId] = useState(false);
   const focusStep = useCallback((element: HTMLElement | null) => {
@@ -223,7 +232,7 @@ function TheoryPage() {
   function start(mode: StudyMode, startIndex = 0) {
     if (mode === "test" && !canStartTest) return;
     const previousId =
-      session.kind === "question" ? session.current.question.id : null;
+      current?.question.id;
     const questions =
       mode === "practice" && pool.questions.length > 1
         ? pool.questions.filter((question) => question.id !== previousId)
@@ -232,13 +241,24 @@ function TheoryPage() {
       mode === "ordered"
         ? questions.slice(startIndex)
         : shuffled(questions).slice(0, mode === "test" ? TEST_SIZE : 1);
-    const [current, ...remaining] = planned.map((question) => ({
+    const items = planned.map((question) => ({
       question,
       order: shuffled(question.odpowiedzi.map((_, index) => index)),
     }));
-    if (!current) return;
-    setSelected(null);
-    setSession({ kind: "question", mode, current, remaining, answered: [] });
+    if (!items.length) return;
+    setSession({ kind: "question", mode, questions: items, index: 0 });
+  }
+
+  function navigateQuestion(index: number) {
+    if (session.kind !== "question" || !session.questions[index]) return;
+    setSession({ ...session, index });
+  }
+
+  function setSelected(selected: number) {
+    if (session.kind !== "question") return;
+    const questions = session.questions.slice();
+    questions[session.index] = { ...questions[session.index], selected };
+    setSession({ ...session, questions });
   }
 
   function startOrdered() {
@@ -255,21 +275,19 @@ function TheoryPage() {
   }
 
   function submit() {
-    if (
-      session.kind !== "question" ||
-      session.mode === "practice" ||
-      selected === null
-    )
+    if (session.kind !== "question" || session.mode === "practice") return;
+    const { questions, index, mode } = session;
+    if (mode === "ordered" && selected === null) return;
+    if (mode === "ordered" && index + 1 < questions.length) {
+      navigateQuestion(index + 1);
       return;
-    const { mode, current: question, remaining: queue } = session;
-    const answered = [...session.answered, { ...question, selected }];
-    const [current, ...remaining] = queue;
-    setSession(
-      current
-        ? { kind: "question", mode, current, remaining, answered }
-        : { kind: "result", mode, answered },
+    }
+    const answered = questions.filter(
+      (item): item is AnsweredQuestion => item.selected !== undefined,
     );
-    setSelected(null);
+    if (answered.length === questions.length) {
+      setSession({ kind: "result", mode, answered });
+    }
   }
 
   const correctCount =
@@ -441,7 +459,7 @@ function TheoryPage() {
           </form>
         )}
 
-        {session.kind === "question" && (
+        {session.kind === "question" && current && (
           <form
             className="theory-main"
             onSubmit={(event) => {
@@ -453,23 +471,23 @@ function TheoryPage() {
               <p aria-live="polite">
                 {session.mode === "practice"
                   ? "Jedno pytanie"
-                  : `Pytanie ${session.answered.length + 1} z ${session.answered.length + 1 + session.remaining.length}`}
+                  : `Pytanie ${session.index + 1} z ${session.questions.length}`}
               </p>
               {session.mode === "ordered" && (
-                <p className="font-mono">ID {session.current.question.id}</p>
+                <p className="font-mono">ID {current.question.id}</p>
               )}
-              <p>{CATEGORIES.get(session.current.question.kat)}</p>
+              <p>{CATEGORIES.get(current.question.kat)}</p>
             </div>
             {session.mode !== "practice" && (
               <progress
                 className="mb-5 block h-1.5 w-full accent-urzad"
                 aria-label="Ukończone pytania"
-                value={session.answered.length}
-                max={session.answered.length + 1 + session.remaining.length}
+                value={session.questions.filter((item) => item.selected !== undefined).length}
+                max={session.questions.length}
               />
             )}
             <fieldset
-              key={session.current.question.id}
+              key={current.question.id}
               className="min-w-0"
               aria-labelledby="theory-question"
             >
@@ -479,36 +497,36 @@ function TheoryPage() {
                 tabIndex={-1}
                 className="theory-question-title"
               >
-                {session.current.question.trescHtml ? (
+                {current.question.trescHtml ? (
                   <div
                     className="theory-question-content"
                     dangerouslySetInnerHTML={{
-                      __html: session.current.question.trescHtml,
+                      __html: current.question.trescHtml,
                     }}
                   />
                 ) : (
-                  session.current.question.tresc
+                  current.question.tresc
                 )}
               </div>
-              {session.current.question.media && (
-                <QuestionMedia media={session.current.question.media} />
+              {current.question.media && (
+                <QuestionMedia media={current.question.media} />
               )}
               <div className="theory-answers">
-                {session.current.order.map((index, position) => {
+                {current.order.map((index, position) => {
                   const content = (
                     <>
                       <span className="theory-answer-letter" aria-hidden="true">
                         {String.fromCharCode(65 + position)}
                       </span>
                       <span className="min-w-0 whitespace-pre-wrap break-words">
-                        {session.current.question.odpowiedzi[index]}
+                        {current.question.odpowiedzi[index]}
                       </span>
                     </>
                   );
                   if (showsImmediateFeedback) {
                     const state =
                       showPracticeResult &&
-                      index === session.current.question.poprawna
+                      index === current.question.poprawna
                         ? "correct"
                         : showPracticeResult && index === selected
                           ? "incorrect"
@@ -549,13 +567,13 @@ function TheoryPage() {
               >
                 <p
                   className={
-                    selected === session.current.question.poprawna
+                    selected === current.question.poprawna
                       ? "text-doba"
                       : "text-pieczatka"
                   }
                 >
                   <strong>
-                    {selected === session.current.question.poprawna
+                    {selected === current.question.poprawna
                       ? "Dobra odpowiedź."
                       : "Błędna odpowiedź."}
                   </strong>
@@ -563,13 +581,13 @@ function TheoryPage() {
                 <p className="whitespace-pre-wrap break-words">
                   <strong>Poprawna odpowiedź:</strong>{" "}
                   {
-                    session.current.question.odpowiedzi[
-                      session.current.question.poprawna
+                    current.question.odpowiedzi[
+                      current.question.poprawna
                     ]
                   }
                 </p>
                 <p className="whitespace-pre-wrap break-words text-grafit">
-                  {session.current.question.wyjasnienie}
+                  {current.question.wyjasnienie}
                 </p>
               </div>
             )}
@@ -585,21 +603,34 @@ function TheoryPage() {
               )}
               {session.mode === "ordered" && showPracticeResult && (
                 <Button className="theory-primary" type="submit">
-                  {session.remaining.length
+                  {session.index + 1 < session.questions.length
                     ? "Następne pytanie"
                     : "Zobacz podsumowanie"}
                 </Button>
               )}
               {session.mode === "test" && (
-                <Button
-                  className="theory-primary"
-                  type="submit"
-                  disabled={selected === null}
-                >
-                  {session.remaining.length
-                    ? "Zatwierdź i przejdź dalej"
-                    : "Sprawdź wynik"}
-                </Button>
+                <>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={session.index === 0}
+                    onClick={() => navigateQuestion(session.index - 1)}
+                  >
+                    Poprzednie
+                  </Button>
+                  {session.index + 1 < session.questions.length ? (
+                    <Button type="button" onClick={() => navigateQuestion(session.index + 1)}>
+                      Następne
+                    </Button>
+                  ) : firstEmpty >= 0 && firstEmpty !== session.index ? (
+                    <Button type="button" onClick={() => navigateQuestion(firstEmpty)}>
+                      Wróć do pytania {firstEmpty + 1}
+                    </Button>
+                  ) : null}
+                  {firstEmpty === -1 && (
+                    <Button type="submit">Sprawdź wynik</Button>
+                  )}
+                </>
               )}
               <Button
                 type="button"
@@ -698,7 +729,7 @@ function TheoryPage() {
             </ol>
           </section>
         )}
-        <AnswerSheet session={session} />
+        <AnswerSheet session={session} onNavigate={navigateQuestion} />
       </div>
     </div>
   );
